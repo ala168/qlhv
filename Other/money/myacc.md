@@ -52,6 +52,7 @@ Tổng gốc 4.573.042.000 · Tổng lãi hiện tại 47.933.386 · Tổng lãi
 ## 5. Bố cục chung
 - Đầu trang: tiêu đề "myacc", ngày hôm nay, nút "+ Thêm" (thêm vào tab đang mở). Dưới là 2 nút tab (Tiền vay / Tiền gửi), tab đang chọn tô màu đậm.
 - Cuối trang: ghi chú dữ liệu lưu trên trình duyệt, số liệu là ước tính.
+- Dưới ghi chú: nút "Xuất JSON" (tải file `myacc-yyyy-mm-dd.json` chứa `{app,loans,deps}`) và "Nhập JSON" (đọc file, kiểm tra 2 mảng hợp lệ rồi ghi đè dữ liệu; file sai thì giữ nguyên). Thông báo hiện bằng dòng chữ, không dùng `alert`.
 - Danh sách mỗi tab sắp theo **ngày đáo hạn sớm nhất trước**.
 - Bấm vào thẻ để mở/đóng chi tiết (không có chữ "Xem chi tiết"; bấm trong vùng chi tiết thì không đóng; trạng thái mở được giữ khi render lại). Xóa phải bấm 2 lần (không dùng `confirm()`).
 
@@ -159,6 +160,7 @@ dialog::backdrop{background:#0008}
   </div></details>
 </div>
 <div class="note">Dữ liệu lưu trên trình duyệt của bạn. Số liệu là ước tính, lãi thực tế theo ngân hàng.</div>
+<div class="acts" style="align-items:center;flex-wrap:wrap"><button id="bx">Xuất JSON</button><button id="bi">Nhập JSON</button><input type="file" id="fi" accept="application/json,.json" hidden><span class="note" id="bm" style="margin:0"></span></div>
 </main>
 
 <dialog id="dlg"><div class="hd"><b id="dT"></b><button id="dX">Đóng</button></div><div class="grid" id="dB"></div><div class="acts"><button class="p" id="dS">Lưu</button></div></dialog>
@@ -288,6 +290,10 @@ $("cL").onchange=()=>{$("cT").value="";fillCalc()};
 function sOpts(){const cur=$("sL").value;$("sL").innerHTML=deps.map(d=>`<option value="${d.id}">${esc((d.owner||"Chưa gán")+" · "+d.name)}</option>`).join("")+'<option value="">Tự nhập</option>';if((cur&&deps.some(d=>d.id===cur))||(cur===""&&$("sP").value)){$("sL").value=cur;sCalc()}else sFill()}
 function sFill(){const d=deps.find(x=>x.id===$("sL").value);if(d){$("sP").value=d.principal.toLocaleString("vi-VN");$("sR").value=d.rate;$("sF").value=d.start;$("sT").value=d.due}sCalc()}
 function sCalc(){const p=num($("sP").value),r=Number($("sR").value)||0,f=$("sF").value,t=$("sT").value,n=f&&t?Math.max(0,days(f,t)):0,d=p*r/100/365;$("sN").textContent=n;$("sD").textContent=fm(d);$("sM").textContent=fm(p*r/100/12);$("sI").textContent=fm(d*n)}
+const bmsg=t=>{$("bm").textContent=t};
+$("bx").onclick=()=>{const b=new Blob([JSON.stringify({app:"myacc",loans,deps},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="myacc-"+today+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);bmsg("Đã xuất file.")};
+$("bi").onclick=()=>$("fi").click();
+$("fi").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),ok=a=>Array.isArray(a)&&a.every(x=>x&&typeof x==="object"&&x.id!=null);if(!ok(o.loans)||!ok(o.deps))throw 0;loans=o.loans;deps=o.deps;sv(LK,loans);sv(DK,deps);openL.clear();openD.clear();render();bmsg("Đã nhập "+loans.length+" khoản vay, "+deps.length+" sổ tiết kiệm.")}catch(x){bmsg("File không hợp lệ, dữ liệu giữ nguyên.")}};r.onerror=()=>bmsg("Không đọc được file.");r.readAsText(f)};
 $("sL").onchange=sFill;["sF","sT","sR"].forEach(i=>$(i).addEventListener("input",sCalc));
 render();
 </script>
