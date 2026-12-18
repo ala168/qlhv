@@ -56,17 +56,16 @@ Tổng gốc 4.573.042.000 · Tổng lãi hiện tại 47.933.386 · Tổng lãi
 - Bấm vào thẻ để mở/đóng chi tiết (không có chữ "Xem chi tiết"; bấm trong vùng chi tiết thì không đóng; trạng thái mở được giữ khi render lại). Xóa phải bấm 2 lần (không dùng `confirm()`).
 
 ## 6. Tab Tiền vay
-1. Thẻ tổng nền xanh đậm: Tổng dư nợ gốc; Lãi mỗi ngày; Lãi cộng dồn tạm tính.
-2. Thẻ "Ước tính tiền lãi phải trả mỗi tháng (30 ngày)".
-3. "Lịch thanh toán sắp tới": gom theo ngày trả lãi, tổng tiền lãi + số ngày còn lại + từng khoản.
-4. Thẻ khoản vay: dải đầu xanh đậm chữ trắng (tên + nhãn loại + số TK; khung Đáo hạn "Đáo hạn: dd/mm/yyyy · còn N ngày" + thanh tiến độ với ngày mở / "Đã qua X/Y ngày (Z%)" / ngày đáo hạn) → hàng 4 cột ngăn bằng `|`: **Lãi suất | Trả lãi tiếp theo (kèm "còn N ngày") | Đã dùng / hạn mức (tỷ/triệu + %; vay trả góp: "Dư nợ / vay ban đầu") | Số tiền lãi** → chi tiết khi bấm: dư nợ đầy đủ, thanh mức đã dùng, lãi suất, lãi/ngày, lãi 30 ngày, lãi cộng dồn, lãi dự kiến đến kỳ trả, thấu chi khả dụng (chỉ thấu chi), ngày mở, chi nhánh, Sửa/Xóa.
-5. "Tính lãi theo ngày".
+1. Thẻ tổng nền xanh đậm: Tổng dư nợ gốc; một hàng 3 cột: Lãi mỗi ngày | Ước tính lãi phải trả mỗi tháng (30 ngày) | Lãi cộng dồn tạm tính.
+2. "Lịch thanh toán sắp tới": gom theo ngày trả lãi, tổng tiền lãi + số ngày còn lại + từng khoản.
+3. Thẻ khoản vay: dải đầu xanh đậm chữ trắng (tên + nhãn loại + số TK; khung Đáo hạn "Đáo hạn: dd/mm/yyyy · còn N ngày" + thanh tiến độ với ngày mở / "Đã qua X/Y ngày (Z%)" / ngày đáo hạn) → hàng 4 cột ngăn bằng `|`: **Lãi suất | Trả lãi tiếp theo (kèm "còn N ngày") | Đã dùng / hạn mức (tỷ/triệu + %; vay trả góp: "Dư nợ / vay ban đầu") | Số tiền lãi** → chi tiết khi bấm: dư nợ đầy đủ, thanh mức đã dùng, lãi suất, lãi/ngày, lãi 30 ngày, lãi cộng dồn, lãi dự kiến đến kỳ trả, thấu chi khả dụng (chỉ thấu chi), ngày mở, chi nhánh, Sửa/Xóa.
+4. "Tính lãi theo ngày" (mặc định ẩn, bấm tiêu đề để mở/đóng).
 
 ## 7. Tab Tiền gửi
 1. Ô tìm kiếm (không phân biệt dấu/hoa thường; tìm theo chủ sở hữu, tên, số TK, số tiền) + các nút lọc chủ sở hữu "Tất cả (11)", "My (3)"…, nhóm "Chưa gán" cho sổ không có chủ.
 2. Thẻ tổng (theo bộ lọc): một hàng `Tổng gốc · N tài khoản · Chủ sở hữu: X` (trái) và tổng số tiền (phải); bên dưới 1 hàng 4 cột ngăn bằng `|` chia đều: **Lãi đến hiện tại | Lãi dự kiến cuối kỳ | Lãi nhận mỗi ngày | Lãi nhận mỗi tháng** (dạng triệu/tỷ).
 3. Thẻ sổ tiết kiệm: dải đầu xanh đậm chữ trắng (tên + nhãn chủ sở hữu + số TK; dòng đậm "Số tiền gốc: … · Lãi suất: …%/năm"; **không** có dòng "Đáo hạn"; thanh tiến độ với nhãn giữa "Đã qua 63/182 ngày - còn 119 ngày") → hàng 4 cột nền xanh nhạt: **Lãi hàng tháng (sổ cuối kỳ ghi "(tích lũy)") | Trả lãi tiếp theo | Lãi đến hiện tại | Lãi cuối kỳ** (số không có ký hiệu ₫, chữ 11,5px) → chi tiết khi bấm: gốc, chủ sở hữu, lãi suất, kỳ hạn, lãi/ngày, lãi tính theo ngày đến hôm nay, ngày trả lãi tiếp theo, lãi hiện tại, lãi cuối kỳ, gốc + lãi cuối kỳ, ngày hiệu lực, đáo hạn, trả lãi, tái tục, Sửa/Xóa.
-4. "Tính lãi theo ngày" cho sổ tiết kiệm (hiện cả lãi/ngày, lãi/tháng, tổng lãi).
+4. "Tính lãi theo ngày" cho sổ tiết kiệm (hiện cả lãi/ngày, lãi/tháng, tổng lãi); mặc định ẩn, bấm tiêu đề để mở/đóng.
 5. Form thêm/sửa có ô "Chủ sở hữu".
 
 ## 8. Giao diện và kỹ thuật
@@ -85,7 +84,7 @@ Lưu thành `myacc.html` rồi mở bằng trình duyệt.
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>myacc – Tài khoản của tôi</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>">`n<title>myacc – Tài khoản của tôi</title>
 <meta name="claude:search" content="Bảng theo dõi tài khoản cá nhân gồm hai tab: khoản vay/thấu chi (lãi mỗi ngày, lịch trả lãi, máy tính lãi theo ngày) và sổ tiết kiệm/tiền gửi (tìm nhanh theo chủ sở hữu, lãi đến hiện tại, lãi cuối kỳ, ngày đáo hạn). Giống ứng dụng quản lý tài chính ngân hàng.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f5f4;--card:#fff;--tx:#14231f;--mu:#6a7a75;--ac:#1d4a40;--ac2:#e3efec;--bd:#dfe6e3;--wa:#b4531a;--on:#fff}
@@ -120,7 +119,7 @@ dialog::backdrop{background:#0008}
 .card[data-k]>.hd{margin:-14px -14px 0;padding:12px 14px 4px;background:#1d4a40;color:#fff;border-radius:15px 15px 0 0}.card[data-k]>.hd .sub{color:#fff;opacity:1}.card[data-k]>div[style*="var(--ac2)"]{margin:0 -14px 8px!important;padding:6px 14px 12px!important;background:#1d4a40!important;color:#fff!important;border-radius:0!important}
 .dt{display:none;border-top:1px solid var(--bd);margin-top:8px;padding-top:8px;cursor:default}.dt.on{display:block}
 .tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;padding:10px}
-.chips{margin-top:10px}
+.chips{margin-top:10px}details.calc{margin-top:22px}details.calc>summary{font-size:16px;font-weight:700;cursor:pointer;padding:6px 0;margin-bottom:10px;list-style:none}details.calc>summary::-webkit-details-marker{display:none}details.calc>summary::before{content:"▸ ";display:inline-block;width:1em}details.calc[open]>summary::before{content:"▾ "}
 .hb{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px}.hb>div{padding:0 6px;border-left:1px solid color-mix(in srgb,var(--on) 35%,transparent);min-width:0}.hb>div:first-child{padding-left:0;border-left:0}.hb>div:last-child{padding-right:0}.hb .sub{font-size:11px}.hb .v{font-size:12.5px;line-height:1.35}.chips button{padding:4px 10px;font-size:13px;border-radius:99px;margin:0 6px 6px 0}
 </style>
 </head>
@@ -131,18 +130,17 @@ dialog::backdrop{background:#0008}
 
 <div id="tL">
   <div class="card hero"><div class="sub">Tổng dư nợ gốc</div><div class="big" id="lP"></div>
-    <div class="grid" style="margin-top:12px"><div><div class="sub">Lãi mỗi ngày</div><div class="v" id="lD"></div></div><div><div class="sub">Lãi cộng dồn tạm tính</div><div class="v" id="lA"></div></div></div></div>
-  <div class="card"><div class="k">Ước tính tiền lãi phải trả mỗi tháng (30 ngày)</div><div class="big" id="lM"></div></div>
+    <div class="grid" style="margin-top:12px;grid-template-columns:repeat(3,1fr);gap:8px"><div><div class="sub">Lãi mỗi ngày</div><div class="v" id="lD"></div></div><div><div class="sub">Lãi phải trả mỗi tháng (30 ngày)</div><div class="v" id="lM"></div></div><div><div class="sub">Lãi cộng dồn tạm tính</div><div class="v" id="lA"></div></div></div></div>
   <h2>Lịch thanh toán sắp tới</h2><div class="card" id="sched"></div>
   <h2>Các khoản vay</h2><div id="lList"></div>
-  <h2>Tính lãi theo ngày</h2>
+  <details class="calc"><summary>Tính lãi theo ngày</summary>
   <div class="card">
     <label>Khoản vay</label><select id="cL"></select>
     <div class="grid"><div><label>Từ ngày</label><input type="date" id="cF"></div><div><label>Đến ngày</label><input type="date" id="cT"></div>
     <div><label>Dư nợ (VND)</label><input inputmode="numeric" data-m id="cP"></div><div><label>Lãi suất (%/năm)</label><input type="number" step="0.01" id="cR"></div></div>
     <div style="margin-top:12px"><div class="k">Số ngày: <b id="cN"></b> · Lãi/ngày: <b id="cD"></b></div><div class="big" id="cI"></div></div>
     <div class="note">Lãi = Dư nợ × lãi suất ÷ 365 × số ngày (tính ngày bắt đầu, không tính ngày kết thúc).</div>
-  </div>
+  </div></details>
 </div>
 
 <div id="tD" hidden>
@@ -151,14 +149,14 @@ dialog::backdrop{background:#0008}
   <div class="card hero"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="sub" id="dN"></div><div class="big" id="dP" style="font-size:22px;white-space:nowrap"></div></div>
     <div class="hb"><div><div class="sub">Lãi đến hiện tại</div><div class="v" id="dA"></div></div><div><div class="sub">Lãi dự kiến cuối kỳ</div><div class="v" id="dE"></div></div><div><div class="sub">Lãi nhận mỗi ngày</div><div class="v" id="dDay"></div></div><div><div class="sub">Lãi nhận mỗi tháng</div><div class="v" id="dMon"></div></div></div></div>
   <div id="dList"></div>
-  <h2>Tính lãi theo ngày</h2>
+  <details class="calc"><summary>Tính lãi theo ngày</summary>
   <div class="card">
     <label>Sổ tiết kiệm</label><select id="sL"></select>
     <div class="grid"><div><label>Từ ngày</label><input type="date" id="sF"></div><div><label>Đến ngày</label><input type="date" id="sT"></div>
     <div><label>Số tiền gốc (VND)</label><input inputmode="numeric" data-m id="sP"></div><div><label>Lãi suất (%/năm)</label><input type="number" step="0.01" id="sR"></div></div>
     <div style="margin-top:12px"><div class="k">Số ngày: <b id="sN"></b> · Lãi/ngày: <b id="sD"></b> · Lãi/tháng: <b id="sM"></b></div><div class="big" id="sI"></div></div>
     <div class="note">Lãi = Gốc × lãi suất ÷ 365 × số ngày. Chọn sổ để tự điền gốc, lãi suất, ngày hiệu lực và đáo hạn; có thể sửa ngày để tính đến ngày bất kỳ (ví dụ rút trước hạn).</div>
-  </div>
+  </div></details>
 </div>
 <div class="note">Dữ liệu lưu trên trình duyệt của bạn. Số liệu là ước tính, lãi thực tế theo ngân hàng.</div>
 </main>
@@ -295,5 +293,4 @@ render();
 </script>
 </body>
 </html>
-
 ````
