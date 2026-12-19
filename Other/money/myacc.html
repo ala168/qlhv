@@ -44,7 +44,7 @@ dialog::backdrop{background:#0008}
 </head>
 <body>
 <main>
-<div class="hd"><div><h1>myacc</h1><div class="sub" id="today"></div></div><button class="p" id="add">+ Thêm</button></div>
+<div class="hd"><div><h1>myacc</h1><div class="sub" id="today"></div></div><div style="display:flex;gap:6px;align-items:center"><span class="sub" id="fbs"></span><button id="lo" hidden>Thoát</button><button class="p" id="add">+ Thêm</button></div></div>
 <div class="tabs"><button id="bL" data-t="L">Tiền vay</button><button id="bD" data-t="D">Tiền gửi</button></div>
 
 <div id="tL">
@@ -81,8 +81,11 @@ dialog::backdrop{background:#0008}
 <div class="acts" style="align-items:center;flex-wrap:wrap"><button id="bx">Xuất JSON</button><button id="bi">Nhập JSON</button><input type="file" id="fi" accept="application/json,.json" hidden><span class="note" id="bm" style="margin:0"></span></div>
 </main>
 
+<dialog id="lg"><b>Đăng nhập myacc</b><label>Email</label><input id="lgE" type="email" autocomplete="username"><label>Mật khẩu</label><input id="lgP" type="password" autocomplete="current-password"><div class="note warn" id="lgM"></div><div class="acts"><button class="p" id="lgB">Đăng nhập</button></div></dialog>
 <dialog id="dlg"><div class="hd"><b id="dT"></b><button id="dX">Đóng</button></div><div class="grid" id="dB"></div><div class="acts"><button class="p" id="dS">Lưu</button></div></dialog>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const fm=n=>Math.round(n).toLocaleString("vi-VN")+" ₫";
@@ -115,8 +118,8 @@ D("10","Bố","4.tiet kiem cua Bo 3042000","600775125206",3042000,7.8,12,"2026-0
 D("11","My","1. my 6t","608706204348",5e8,8.64,6,"2026-07-02","2027-01-02",1538630,21777534,"month","principal")];
 const LK="myacc-loans-v1",DK="myacc-deps-v1";
 function ld(k,s){try{const v=JSON.parse(localStorage.getItem(k)||"null");if(Array.isArray(v))return v}catch(e){}return s.map(x=>({...x}))}
-function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-let loans=ld(LK,LS),deps=ld(DK,DS),tab="L",q="",ow="",delArm=null,editing=null;
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(fbRoot)fbRoot.child(k===LK?"loans":"deps").set(v).then(()=>st("☁ Đã lưu"),e=>st("☁ Lỗi lưu: "+e.code))}
+let fbRoot=null,loans=ld(LK,LS),deps=ld(DK,DS),tab="L",q="",ow="",delArm=null,editing=null;
 const openL=new Set(),openD=new Set();
 const PAY={end:"Cuối kỳ",month:"Hàng tháng"},REN={none:"Không quay vòng",all:"Tự động quay vòng gốc và lãi",principal:"Tự động quay vòng gốc"};
 const LF=[["name","Tên gợi nhớ","t"],["acct","Số tài khoản","t"],["type","Loại","s",{od:"Thấu chi",term:"Vay trả góp"}],["rate","Lãi suất (%/năm)","r"],["principal","Dư nợ gốc","m"],["limit","Hạn mức / vay ban đầu","m"],["accrued","Lãi cộng dồn tạm tính","m"],["open","Ngày mở","d"],["due","Ngày đáo hạn","d"],["nextInt","Ngày trả lãi tiếp theo","d"],["branch","Chi nhánh","t"]];
@@ -213,6 +216,18 @@ $("bx").onclick=()=>{const b=new Blob([JSON.stringify({app:"myacc",loans,deps},n
 $("bi").onclick=()=>$("fi").click();
 $("fi").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),ok=a=>Array.isArray(a)&&a.every(x=>x&&typeof x==="object"&&x.id!=null);if(!ok(o.loans)||!ok(o.deps))throw 0;loans=o.loans;deps=o.deps;sv(LK,loans);sv(DK,deps);openL.clear();openD.clear();render();bmsg("Đã nhập "+loans.length+" khoản vay, "+deps.length+" sổ tiết kiệm.")}catch(x){bmsg("File không hợp lệ, dữ liệu giữ nguyên.")}};r.onerror=()=>bmsg("Không đọc được file.");r.readAsText(f)};
 $("sL").onchange=sFill;["sF","sT","sR"].forEach(i=>$(i).addEventListener("input",sCalc));
+// ===== FIREBASE (không cần đăng nhập): dán databaseURL của bạn vào đây =====
+const FIREBASE_CONFIG={databaseURL:"https://accountmanager-9cc2e-default-rtdb.asia-southeast1.firebasedatabase.app"};
+const DB_PATH="myacc-JKeMlMerBZFLXgtx"; // đường dẫn bí mật, phải trùng với Rules
+const st=t=>{$("fbs").textContent=t};
+if(FIREBASE_CONFIG.databaseURL&&window.firebase){
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const r=firebase.database().ref(DB_PATH);fbRoot=r;st("☁ Đang tải...");
+  r.on("value",snap=>{const v=snap.val();
+    if(v===null){r.set({init:true,loans,deps});return}
+    loans=Object.values(v.loans||{});deps=Object.values(v.deps||{});
+    st("☁ Đã đồng bộ");render()},e=>st("☁ Lỗi: "+e.code));
+}else st("Lưu cục bộ");
 render();
 </script>
 </body>
