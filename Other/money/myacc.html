@@ -40,12 +40,13 @@ dialog::backdrop{background:#0008}
 .tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1;padding:10px}
 .chips{margin-top:10px}details.calc{margin-top:22px}details.calc>summary{font-size:16px;font-weight:700;cursor:pointer;padding:6px 0;margin-bottom:10px;list-style:none}details.calc>summary::-webkit-details-marker{display:none}details.calc>summary::before{content:"▸ ";display:inline-block;width:1em}details.calc[open]>summary::before{content:"▾ "}
 .hb{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px}.hb>div{padding:0 6px;border-left:1px solid color-mix(in srgb,var(--on) 35%,transparent);min-width:0}.hb>div:first-child{padding-left:0;border-left:0}.hb>div:last-child{padding-right:0}.hb .sub{font-size:11px}.hb .v{font-size:12.5px;line-height:1.35}.chips button{padding:4px 10px;font-size:13px;border-radius:99px;margin:0 6px 6px 0}
+:root{--lo:#c62828;--gn:#2e7d32}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lo:#ff8a80;--gn:#7bdc9a}}:root[data-theme="dark"]{--lo:#ff8a80;--gn:#7bdc9a}
 </style>
 </head>
 <body>
 <main>
 <div class="hd"><div><h1>myacc</h1><div class="sub" id="today"></div></div><div style="display:flex;gap:6px;align-items:center"><span class="sub" id="fbs"></span><button id="lo" hidden>Thoát</button><button class="p" id="add">+ Thêm</button></div></div>
-<div class="tabs"><button id="bL" data-t="L">Tiền vay</button><button id="bD" data-t="D">Tiền gửi</button></div>
+<div class="tabs"><button id="bL" data-t="L">Tiền vay</button><button id="bD" data-t="D">Tiền gửi</button><button id="bS" data-t="S">Chứng khoán</button></div>
 
 <div id="tL">
   <div class="card hero"><div class="sub">Tổng dư nợ gốc</div><div class="big" id="lP"></div>
@@ -76,6 +77,11 @@ dialog::backdrop{background:#0008}
     <div style="margin-top:12px"><div class="k">Số ngày: <b id="sN"></b> · Lãi/ngày: <b id="sD"></b> · Lãi/tháng: <b id="sM"></b></div><div class="big" id="sI"></div></div>
     <div class="note">Lãi = Gốc × lãi suất ÷ 365 × số ngày. Chọn sổ để tự điền gốc, lãi suất, ngày hiệu lực và đáo hạn; có thể sửa ngày để tính đến ngày bất kỳ (ví dụ rút trước hạn).</div>
   </div></details>
+</div>
+<div id="tS" hidden>
+  <div class="card hero"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="sub" id="kN"></div><div class="big" id="kM" style="font-size:22px;white-space:nowrap"></div></div>
+  <div class="hb" style="grid-template-columns:repeat(3,1fr)"><div><div class="sub">Tổng giá trị vốn</div><div class="v" id="kC"></div></div><div><div class="sub">Lãi/Lỗ (VNĐ)</div><div class="v" id="kP"></div></div><div><div class="sub">Lãi/Lỗ (%)</div><div class="v" id="kQ"></div></div></div></div>
+  <div id="kList"></div>
 </div>
 <div class="note">Dữ liệu lưu trên trình duyệt của bạn. Số liệu là ước tính, lãi thực tế theo ngân hàng.</div>
 <div class="acts" style="align-items:center;flex-wrap:wrap"><button id="bx">Xuất JSON</button><button id="bi">Nhập JSON</button><input type="file" id="fi" accept="application/json,.json" hidden><span class="note" id="bm" style="margin:0"></span></div>
@@ -116,11 +122,13 @@ D("8","Dì Thoan","7.di Thoan","604603364409",32e7,8.1,12,"2026-02-27","2027-02-
 D("9","Cụ 180 & bà ngoại","6.cu 180 va ba ngoai 50","604360680862",23e7,8.1,12,"2026-02-27","2027-02-27",14852959,18630000,"end","all"),
 D("10","Bố","4.tiet kiem cua Bo 3042000","600775125206",3042000,7.8,12,"2026-02-23","2027-02-23",191771,237276,"end","all"),
 D("11","My","1. my 6t","608706204348",5e8,8.64,6,"2026-07-02","2027-01-02",1538630,21777534,"month","principal")];
-const LK="myacc-loans-v1",DK="myacc-deps-v1";
+const LK="myacc-loans-v1",DK="myacc-deps-v1",STK="myacc-stocks-v1";
+const SS=[{id:"1",code:"CTG",price:29.5,chg:-0.34,qty:8000,costTotal:284975000},{id:"2",code:"NLG",price:18.6,chg:-2.11,qty:3200,costTotal:93840000}];
+const SF=[["code","Mã CK","t"],["price","Giá hiện tại (nghìn đồng)","r"],["chg","Thay đổi trong ngày (%)","r"],["qty","Khối lượng (CP)","m"],["costTotal","Tổng vốn (VND)","m"]];
 function ld(k,s){try{const v=JSON.parse(localStorage.getItem(k)||"null");if(Array.isArray(v))return v}catch(e){}return s.map(x=>({...x}))}
-function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(fbRoot)fbRoot.child(k===LK?"loans":"deps").set(v).then(()=>st("☁ Đã lưu"),e=>st("☁ Lỗi lưu: "+e.code))}
-let fbRoot=null,loans=ld(LK,LS),deps=ld(DK,DS),tab="L",q="",ow="",delArm=null,editing=null;
-const openL=new Set(),openD=new Set();
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(fbRoot)fbRoot.child(k===LK?"loans":k===DK?"deps":"stocks").set(v).then(()=>{__ls=Date.now();st("☁ Đã lưu lúc "+new Date().toLocaleTimeString("vi-VN"))},e=>st("☁ Lỗi lưu: "+e.code))}
+let __ls=0,fbRoot=null,loans=ld(LK,LS),deps=ld(DK,DS),stocks=ld(STK,SS),tab="L",q="",ow="",delArm=null,editing=null;
+const openL=new Set(),openD=new Set(),openS=new Set();
 const PAY={end:"Cuối kỳ",month:"Hàng tháng"},REN={none:"Không quay vòng",all:"Tự động quay vòng gốc và lãi",principal:"Tự động quay vòng gốc"};
 const LF=[["name","Tên gợi nhớ","t"],["acct","Số tài khoản","t"],["type","Loại","s",{od:"Thấu chi",term:"Vay trả góp"}],["rate","Lãi suất (%/năm)","r"],["principal","Dư nợ gốc","m"],["limit","Hạn mức / vay ban đầu","m"],["accrued","Lãi cộng dồn tạm tính","m"],["open","Ngày mở","d"],["due","Ngày đáo hạn","d"],["nextInt","Ngày trả lãi tiếp theo","d"],["branch","Chi nhánh","t"]];
 const DF=[["owner","Chủ sở hữu","t"],["name","Tên tiết kiệm","t"],["acct","Số tài khoản","t"],["principal","Số tiền gốc","m"],["rate","Lãi suất (%/năm)","r"],["term","Kỳ hạn (tháng)","r"],["start","Ngày hiệu lực","d"],["due","Ngày đáo hạn","d"],["accrued","Lãi đến hiện tại","m"],["expected","Lãi dự kiến cuối kỳ","m"],["pay","Trả lãi","s",PAY],["renew","Tái tục","s",REN]];
@@ -165,7 +173,18 @@ function rD(){
     <div class="bi s">${col("Lãi hàng tháng",nm(d.principal*d.rate/100/12)+(d.pay==="month"?"":` <span class="k" style="font-weight:400">(tích lũy)</span>`))}${col("Trả lãi tiếp theo",dmy(nextPay(d))+` <span class="k" style="font-weight:400">${rem(nextPay(d))}</span>`)}${col("Lãi đến hiện tại",nm(d.accrued))}${col("Lãi cuối kỳ",nm(d.expected))}</div>
     <div class="dt ${open?"on":""}">${row("Số tiền gốc",fm(d.principal))}${row("Chủ sở hữu",esc(O(d)))}${row("Lãi suất",d.rate+"%/năm")}${row("Kỳ hạn",d.term+" tháng")}${row("Lãi mỗi ngày",fm(d.principal*d.rate/100/365))}${row("Lãi tính theo ngày đến hôm nay",fm(d.principal*d.rate/100/365*Math.max(0,Math.min(days(d.start,today),days(d.start,d.due)))))}${row("Trả lãi tiếp theo",dmy(nextPay(d)))}${row("Lãi đến hiện tại",fm(d.accrued))}${row("Lãi dự kiến cuối kỳ",fm(d.expected))}${row("Gốc + lãi cuối kỳ",fm(d.principal+d.expected))}${row("Ngày hiệu lực",dmy(d.start))}${row("Ngày đáo hạn",dmy(d.due))}${row("Trả lãi",PAY[d.pay]||"—")}${row("Tái tục",REN[d.renew]||"—")}${acts("D",d.id)}</div></div>`}).join("")||'<div class="card sub">Không tìm thấy tài khoản phù hợp.</div>';
 }
-function render(){$("tL").hidden=tab!=="L";$("tD").hidden=tab!=="D";$("bL").className=tab==="L"?"p":"";$("bD").className=tab==="D"?"p":"";tab==="L"?rL():(rD(),sOpts())}
+function rS(){
+  const mvF=s=>s.price*1000*s.qty,sg=n=>(n>0?"+":"")+fm(n),cl=n=>n<0?"var(--lo)":n>0?"var(--gn)":"inherit",pc=n=>(n>0?"+":"")+n.toFixed(2)+"%";
+  stocks.sort((a,b)=>mvF(b)-mvF(a));
+  const M=stocks.reduce((t,s)=>t+mvF(s),0),C=stocks.reduce((t,s)=>t+s.costTotal,0),P=M-C;
+  $("kN").textContent="Giá trị thị trường · "+stocks.length+" mã";$("kM").textContent=fm(M);$("kC").textContent=fm(C);$("kP").textContent=sg(P);$("kQ").textContent=pc(C?P/C*100:0);
+  $("kList").innerHTML=stocks.map(s=>{const mv=mvF(s),pl=mv-s.costTotal,pp=s.costTotal?pl/s.costTotal*100:0,cps=s.qty?s.costTotal/s.qty/1000:0,open=openS.has(s.id);
+    return `<div class="card" data-k="S" data-id="${s.id}" style="cursor:pointer"><div class="hd"><b>${esc(s.code)}<span class="tag" style="color:${cl(s.chg)}">${pc(s.chg)} hôm nay</span></b><span class="sub">${s.qty.toLocaleString("vi-VN")} CP</span></div>
+    <div style="margin:8px 0;padding:8px 10px;border-radius:10px;background:var(--ac2);color:var(--ac)"><b>Giá hiện tại: ${s.price.toFixed(2)} · Giá vốn: ${cps.toFixed(2)}</b></div>
+    <div class="bi s">${col("Giá trị thị trường",nm(mv))}${col("Lãi/Lỗ (%)",`<span style="color:${cl(pl)}">${pc(pp)}</span>`)}${col("Lãi/Lỗ (VNĐ)",`<span style="color:${cl(pl)}">${sg(pl).replace(" ₫","")}</span>`)}</div>
+    <div class="dt ${open?"on":""}">${row("Mã chứng khoán",esc(s.code))}${row("Giá hiện tại",s.price.toFixed(2)+" (nghìn đồng)")}${row("Thay đổi trong ngày",`<span style="color:${cl(s.chg)}">${pc(s.chg)}</span>`)}${row("Khối lượng",s.qty.toLocaleString("vi-VN")+" CP")}${row("Giá vốn",cps.toFixed(2)+" (nghìn đồng)")}${row("Tổng vốn",fm(s.costTotal))}${row("Giá trị thị trường",fm(mv))}${row("Lãi/Lỗ",`<span style="color:${cl(pl)}">${sg(pl)} (${pc(pp)})</span>`)}${acts("S",s.id)}</div></div>`}).join("")||'<div class="card sub">Chưa có mã nào.</div>';
+}
+function render(){$("tL").hidden=tab!=="L";$("tD").hidden=tab!=="D";$("tS").hidden=tab!=="S";$("bL").className=tab==="L"?"p":"";$("bD").className=tab==="D"?"p":"";$("bS").className=tab==="S"?"p":"";tab==="L"?rL():tab==="D"?(rD(),sOpts()):rS()}
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;render();return}
@@ -173,16 +192,16 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button[data-e],button[data-d]");
   if(b){const k=b.dataset.k,id=b.dataset.e||b.dataset.d;
     if(b.dataset.e)openDlg(k,id);
-    else if(delArm===k+id){if(k==="L"){loans=loans.filter(x=>x.id!==id);sv(LK,loans)}else{deps=deps.filter(x=>x.id!==id);sv(DK,deps)}delArm=null;render()}
+    else if(delArm===k+id){if(k==="L"){loans=loans.filter(x=>x.id!==id);sv(LK,loans)}else if(k==="D"){deps=deps.filter(x=>x.id!==id);sv(DK,deps)}else{stocks=stocks.filter(x=>x.id!==id);sv(STK,stocks)}delArm=null;render()}
     else{delArm=k+id;render()}return}
   const c=e.target.closest(".card[data-k]");
-  if(c&&!e.target.closest(".dt")){const s=c.dataset.k==="L"?openL:openD,id=c.dataset.id;s.has(id)?s.delete(id):s.add(id);render()}
+  if(c&&!e.target.closest(".dt")){const s=c.dataset.k==="L"?openL:c.dataset.k==="D"?openD:openS,id=c.dataset.id;s.has(id)?s.delete(id):s.add(id);render()}
 });
 $("q").addEventListener("input",e=>{q=e.target.value;rD()});
 $("add").onclick=()=>openDlg(tab,null);$("dX").onclick=()=>$("dlg").close();
 function openDlg(k,id){
-  editing={k,id};const cfg=k==="L"?LF:DF,arr=k==="L"?loans:deps;
-  const l=arr.find(x=>x.id===id)||(k==="L"?{type:"od",rate:5.6,open:today}:{pay:"end",renew:"none",start:today});
+  editing={k,id};const cfg=k==="L"?LF:k==="D"?DF:SF,arr=k==="L"?loans:k==="D"?deps:stocks;
+  const l=arr.find(x=>x.id===id)||(k==="L"?{type:"od",rate:5.6,open:today}:k==="D"?{pay:"end",renew:"none",start:today}:{chg:0});
   $("dB").innerHTML=cfg.map(([key,lb,ty_,opts])=>{const v=l[key]??"";
     const inp=ty_==="s"?`<select id="f_${key}">${Object.entries(opts).map(([a,b])=>`<option value="${a}" ${a===v?"selected":""}>${b}</option>`).join("")}</select>`:
     `<input id="f_${key}" ${ty_==="m"?'data-m inputmode="numeric"':ty_==="d"?'type="date"':ty_==="r"?'type="number" step="0.01"':""} value="${ty_==="m"&&v!==""?Number(v).toLocaleString("vi-VN"):esc(v)}">`;
@@ -190,11 +209,11 @@ function openDlg(k,id){
   $("dT").textContent=id?"Sửa":"Thêm";$("dlg").showModal();
 }
 $("dS").onclick=()=>{
-  const {k,id}=editing,cfg=k==="L"?LF:DF,o={};
+  const {k,id}=editing,cfg=k==="L"?LF:k==="D"?DF:SF,o={};
   cfg.forEach(([key,,t])=>{const v=$("f_"+key).value;o[key]=t==="m"?num(v):t==="r"?Number(v)||0:v});
-  let arr=k==="L"?loans:deps;
+  let arr=k==="L"?loans:k==="D"?deps:stocks;
   if(id)arr=arr.map(x=>x.id===id?{...x,...o}:x);else{o.id=String(Date.now());arr=[...arr,o]}
-  if(k==="L"){loans=arr;sv(LK,loans)}else{deps=arr;sv(DK,deps)}
+  if(k==="L"){loans=arr;sv(LK,loans)}else if(k==="D"){deps=arr;sv(DK,deps)}else{stocks=arr;sv(STK,stocks)}
   $("dlg").close();render();
 };
 document.addEventListener("input",e=>{if(e.target.dataset&&"m"in e.target.dataset){const n=num(e.target.value);e.target.value=n?n.toLocaleString("vi-VN"):"";if(e.target.id==="cP")calc();if(e.target.id==="sP")sCalc()}});
@@ -224,9 +243,9 @@ if(FIREBASE_CONFIG.databaseURL&&window.firebase){
   firebase.initializeApp(FIREBASE_CONFIG);
   const r=firebase.database().ref(DB_PATH);fbRoot=r;st("☁ Đang tải...");
   r.on("value",snap=>{const v=snap.val();
-    if(v===null){r.set({init:true,loans,deps});return}
-    loans=Object.values(v.loans||{});deps=Object.values(v.deps||{});
-    st("☁ Đã đồng bộ");render()},e=>st("☁ Lỗi: "+e.code));
+    if(v===null){r.set({init:true,loans,deps,stocks});return}
+    loans=Object.values(v.loans||{});deps=Object.values(v.deps||{});if(v.stocks===undefined)r.child("stocks").set(stocks);else stocks=Object.values(v.stocks);
+    if(Date.now()-__ls>3000)st("☁ Đã đồng bộ");render()},e=>st("☁ Lỗi: "+e.code));
 }else st("Lưu cục bộ");
 render();
 </script>
