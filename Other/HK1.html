@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ôn tập thi HK1 – Harvey Dragon</title>
+<meta name="claude:search" content="Trang ôn tập thi cuối học kỳ 1 năm 2026 cho học sinh lớp 6. Hiển thị lịch thi sắp xếp từ gần tới xa, có nhắc lịch sắp thi, nhạc nền bật/tắt và các trang ôn tập riêng cho từng môn với bảng xếp hạng kiểu Roblox. Các trang Khoa học tự nhiên, Công nghệ, Địa lí, Lịch sử, Giáo dục công dân, Tin học và Tiếng Anh có bảng thành tích lưu điểm cao nhất của từng người, cùng game trắc nghiệm, đúng/sai, trả lời ngắn, tự luận và đua tốc độ 15 giây mỗi câu, xáo trộn ngẫu nhiên câu hỏi và đáp án mỗi lần chơi. Phong cách giống Roblox, tối màu, nút khối dày.">
+<style>
+:root{--bg:#1b2a49;--card:#26375e;--ink:#0a0f1f;--red:#e2231a;--green:#00b06f;--blue:#0a84ff;--yellow:#ffc21a;--purple:#8a3ffc;--orange:#ff7a1a;--dark:#0d1730;--mut:#a9b8d8;--txt:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px) 0 0/28px 28px;color:var(--txt);font-family:'Fredoka',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100vh}
+.w{max-width:560px;margin:0 auto;padding:14px}
+.logo{background:var(--red);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);border-radius:12px;text-align:center;padding:14px 10px;font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:16px}
+.logo small{display:block;font-size:13px;font-weight:500;opacity:.9;text-transform:none;margin-top:2px}
+.card{background:var(--card);border:4px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:12px;margin-bottom:14px}
+.btn,.chip{font:inherit;color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.btn{background:var(--blue);border:3px solid var(--ink);border-bottom-width:7px;border-radius:12px;padding:9px 14px}
+.btn:active{transform:translateY(4px);border-bottom-width:3px}
+.btn.g{background:var(--green)}.btn.y{background:var(--yellow);color:var(--ink)}.btn.p{background:var(--purple)}
+.chip{background:var(--dark);border:3px solid var(--ink);border-radius:10px;padding:5px 10px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+label{font-size:13px;color:var(--mut)}
+input[type=text]{font:inherit;font-weight:600;width:100%;background:var(--dark);color:#fff;border:3px solid var(--ink);border-radius:10px;padding:9px 12px;margin-top:4px}
+.note{background:var(--dark);border-left:6px solid var(--yellow);border-radius:8px;padding:9px 12px;font-size:14px;margin-top:10px;color:#e6ecfb}
+.sec{background:var(--blue);border:3px solid var(--ink);border-radius:10px;text-align:center;font-weight:700;padding:7px;margin:18px 0 10px}
+.sec.p{background:var(--purple)}
+.sub{display:block;color:inherit;text-decoration:none;position:relative}
+.ex{background:var(--card);border:4px solid var(--ink);border-radius:14px;box-shadow:0 5px 0 var(--ink);padding:12px;margin-bottom:14px;display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none}
+.ex:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.ico{font-size:30px;background:var(--dark);border:3px solid var(--ink);border-radius:12px;width:54px;height:54px;display:grid;place-items:center;flex:none}
+.inf{min-width:0;flex:1}
+.inf b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inf span{font-size:13px;color:var(--mut);display:block}
+.inf em{font-style:normal;font-size:12px;color:var(--yellow)}
+.tag{font-size:12px;font-weight:700;border:2px solid var(--ink);border-radius:8px;padding:2px 8px;display:inline-block;margin-top:4px;background:var(--blue)}
+.ex.soon{border-color:var(--yellow);box-shadow:0 5px 0 #b88400,0 0 0 3px rgba(255,194,26,.35)}
+.ex.soon .tag{background:var(--orange)}
+.ex.today{border-color:var(--red);box-shadow:0 5px 0 #8c120c,0 0 0 3px rgba(226,35,26,.45);animation:pu 1.4s ease-in-out infinite}
+.ex.today .tag{background:var(--red)}
+@keyframes pu{50%{transform:scale(1.015)}}
+@media(prefers-reduced-motion:reduce){.ex.today{animation:none}}
+.ex.past{opacity:.4;filter:grayscale(.7);box-shadow:none}
+.ex.past .tag{background:#3a4d7d}
+.lb{display:flex;align-items:center;gap:8px;background:#34508a;border-radius:8px;padding:7px 10px;margin-bottom:6px;font-size:14px}
+.lb b{width:34px;color:var(--yellow)}.lb i{font-style:normal;margin-left:auto;font-weight:600}
+.lb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero{text-align:center;padding:22px 12px}.hero .ico{margin:0 auto 10px;width:80px;height:80px;font-size:44px}
+.tc{overflow-x:auto}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.opt{display:block;width:100%;text-align:left;background:#3a4d7d;margin-bottom:8px}.opt.ok{background:var(--green)}.opt.bad{background:var(--red)}
+.mn{display:block;width:100%;text-align:left;margin-bottom:10px}.btn.r{background:var(--red)}.btn.o{background:var(--orange)}
+.pb{height:14px;background:var(--dark);border:3px solid var(--ink);border-radius:8px;overflow:hidden;margin-bottom:10px}.pb i{display:block;height:100%;background:var(--yellow);transition:width .3s}
+.dim{opacity:.4}.pl{white-space:pre-line}.lb.me{background:var(--yellow);color:var(--ink)}.lb.me b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<audio id="au" loop></audio>
+<script>
+var S=[
+{id:'khtn',n:'Khoa học tự nhiên',t:'Phòng Thí Nghiệm Kỳ Bí',e:'🧪',d:'2026-12-21',b:'Sáng',p:'2, 3',m:90,w:16},
+{id:'congnghe',n:'Công nghệ',t:'Xưởng Chế Tạo Robot',e:'🛠️',d:'2026-12-21',b:'Chiều',p:'3',m:45,w:16},
+{id:'diali',n:'Địa lí',t:'Bản Đồ Kho Báu',e:'🗺️',d:'2026-12-22',b:'Chiều',p:'3',m:45,w:16},
+{id:'lichsu',n:'Lịch sử',t:'Cỗ Máy Thời Gian',e:'⏳',d:'2026-12-23',b:'Chiều',p:'3',m:45,w:16},
+{id:'tienganh',n:'Tiếng Anh',t:'English Arena',e:'🔤',d:'2026-12-24',b:'Sáng',p:'3, 4',m:60,w:16},
+{id:'gdcd',n:'Giáo dục công dân',t:'Thành Phố Công Dân',e:'🏙️',d:'2026-12-24',b:'Chiều',p:'3',m:45,w:16},
+{id:'tinhoc',n:'Tin học',t:'Tin Học – Đấu Trường',e:'💻',d:'2026-12-25',b:'Chiều',p:'3',m:45,w:16},
+{id:'toan',n:'Toán',t:'Đại Lộ Con Số',e:'➗',d:'2026-12-28',b:'Sáng',p:'3, 4',m:90,w:17},
+{id:'nguvan',n:'Ngữ văn',t:'Thư Viện Chữ Nghĩa',e:'📖',d:'2026-12-31',b:'Sáng',p:'3, 4',m:90,w:17}];
+var TH=['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
+var NAME='Harvey Dragon';
+try{var sv=localStorage.getItem('hd_name');if(sv)NAME=sv;}catch(e){}
+function dt(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+function diff(s){var t=new Date();t=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.round((dt(s)-t)/864e5);}
+function fd(s){var d=dt(s);return TH[d.getDay()]+', '+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function sorted(){var u=[],p=[];S.forEach(function(x){(diff(x.d)<0?p:u).push(x);});return u.concat(p);}
+function tag(x){var k=diff(x.d);
+ if(k<0)return['past','✔ Đã qua'];
+ if(k==0)return['today','🚨 HÔM NAY THI!'];
+ if(k<=3)return['soon','⚠️ Sắp thi – còn '+k+' ngày'];
+ return['','⏳ Còn '+k+' ngày'];}
+function home(){
+ var h='<div class="logo">📚 Ôn tập thi HK1 – 2026<small>Xin chào, <span class="nm">'+esc(NAME)+'</span>!</small></div>';
+ h+='<div class="card"><label for="nm">Tên của bạn (có thể sửa)</label><input type="text" id="nm" maxlength="24" value="'+esc(NAME)+'">';
+ h+='<div class="note">🎵 Gợi ý nhẹ nhàng: ôn bài với bài <b>Undertale’s 10th Anniversary [10/10]</b> cho thêm tập trung nhé.</div>';
+ h+='<div class="row" style="margin-top:10px"><button class="btn p" id="mb">🎵 Bật nhạc nền</button></div>';
+ h+='</div>';
+ var s=sorted(),first=s.filter(function(x){return diff(x.d)>=0;})[0];
+ if(first){var k=diff(first.d);h+='<div class="note" style="border-left-color:'+(k<=3?'var(--red)':'var(--green)')+'">📌 Môn thi gần nhất: <b>'+first.n+'</b> – '+(k==0?'hôm nay!':'còn '+k+' ngày')+' ('+fd(first.d)+')</div>';}
+ h+='<div class="sec">LỊCH THI &amp; TRANG ÔN TẬP</div>';
+ s.forEach(function(x){var g=tag(x);
+  h+='<a class="ex '+g[0]+'" href="#'+x.id+'"><div class="ico">'+x.e+'</div><div class="inf"><b>'+x.n+'</b><span>'+fd(x.d)+' · '+x.b+' · Tiết '+x.p+' · '+x.m+' phút</span><em>Tuần '+x.w+' · '+x.t+'</em><br><span class="tag">'+g[1]+'</span></div><div style="font-size:22px">▶</div></a>';});
+ return h;}
+function seed(str){var a=0;for(var i=0;i<str.length;i++)a=(a*31+str.charCodeAt(i))>>>0;return function(){a=(a*1664525+1013904223)>>>0;return a/4294967296;};}
+function board(id,mx){var r=seed(id),A=['Swift','Cosmic','Pixel','Shadow','Turbo','Neon','Mighty','Lucky','Frost','Sky'],N=['Ninja','Dragon','Blocky','Robot','Wizard','Panda','Knight','Falcon','Slime','Cat'],L=[];
+ for(var i=0;i<10;i++)L.push({n:A[Math.floor(r()*10)]+N[Math.floor(r()*10)]+(1000+Math.floor(r()*9000)),x:Math.floor(r()*360)+60});
+ (BEST[id]||[]).forEach(function(e){L.push({n:e.n+(e.id==UID?' (bạn)':''),x:e.x,me:e.id==UID});});L.sort(function(a,b){return b.x-a.x;});var all=L;L=L.slice(0,10);
+ return L.map(function(p,i){return '<div class="lb'+(p.me?' me':'')+'"><b>#'+(i+1)+'</b><span>'+(i==0?'👑 ':'')+p.n+'</span><i>'+p.x+' XP</i></div>';}).join('')+extra(all);}
+function sub(x){var g=tag(x);
+ var h='<div class="row top" style="margin-bottom:12px"><a class="chip" href="#">🏠 Menu</a><span class="chip">👤 <span class="nm">'+esc(NAME)+'</span></span><span class="chip">'+g[1]+'</span></div>';
+ h+='<div class="card hero"><div class="ico">'+x.e+'</div><div class="logo" style="font-size:19px">'+x.t+'</div><div style="font-weight:600">Ôn tập môn '+x.n+'</div><div style="color:var(--mut);font-size:14px;margin-top:4px">'+fd(x.d)+' · '+x.b+' · Tiết '+x.p+' · '+x.m+' phút</div></div>';
+ h+=DB[x.id]?'<div id="g"></div>':'<div class="note">🚧 Nội dung ôn tập của môn này sẽ được bổ sung sau. Cùng chờ nhé, <span class="nm">'+esc(NAME)+'</span>!</div>';
+ h+='<div class="sec" style="background:var(--orange)">🏅 BẢNG THÀNH TÍCH – TOP 10</div><div style="font-size:12px;color:var(--mut);margin:-4px 0 8px;text-align:center">Mỗi người được tính điểm XP cao nhất trong một lượt chơi của môn này. Tên và điểm được lưu để người mở trang này cùng xem.</div><div class="card" id="lb">'+board(x.id,XP)+'</div><div id="lbs" style="font-size:12px;color:var(--mut);margin:-6px 0 12px;text-align:center">'+lbStat()+'</div>';
+ h+='<a class="btn g" href="#">🏠 Về menu</a>';
+ return h;}
+function render(){var id=location.hash.slice(1),x=S.filter(function(s){return s.id==id;})[0];
+ if(G)clearInterval(G.tm);G=null;if(SID){XPS[SID]=XP;WRS[SID]=WR;}SID=x&&DB[x.id]?x.id:null;if(SID){XP=XPS[SID]||0;WR=WRS[SID]||[];MC=DB[SID].MC;TF=DB[SID].TF;SA=DB[SID].SA;ES=DB[SID].ES;SEC=DB[SID].SEC||null;}if(SID)ldBest(SID);else if(LBU){LBU();LBU=null;}document.getElementById('app').innerHTML=x?sub(x):home();if(SID)gm();
+ window.scrollTo(0,0);
+ if(!x){var i=document.getElementById('nm');
+  i.oninput=function(){NAME=i.value.trim()||'Harvey Dragon';try{localStorage.setItem('hd_name',NAME);}catch(e){}
+   document.querySelectorAll('.nm').forEach(function(n){n.textContent=NAME;});};
+  document.getElementById('mb').onclick=toggle;
+  }
+ upd();}
+var au=document.getElementById('au'),on=false,useFile=false,ctx=null,tm=null,step=0;
+var NT=[261.6,311.1,392,523.3,392,311.1,261.6,196,233.1,293.7,349.2,466.2,349.2,293.7];
+function tone(){if(!ctx)return;var o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='triangle';o.frequency.value=NT[step++%NT.length];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.45);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.5);}
+function start(){on=true;
+ if(useFile){au.play().catch(function(){});}
+ else{try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume();tm=setInterval(tone,380);}catch(e){}}
+ upd();}
+function stop(){on=false;au.pause();clearInterval(tm);upd();}
+function toggle(){on?stop():start();}
+function upd(){var b=document.getElementById('mb');if(b)b.textContent=on?'🔇 Tắt nhạc nền':'🎵 Bật nhạc nền';}
+var XP=0,WR=[],G=null,L4='ABCD';
+var MC=[['Dụng cụ nào sau đây không phải là dụng cụ đo?',['Đồng hồ.','Cân.','Thước.','Kim tiêm.'],3],
+['Công việc nào dưới đây không phù hợp với việc sử dụng kính lúp?',['Đọc chữ nhỏ.','Sửa chữa đồng hồ.','Quan sát vật ở rất xa.','Khâu vá.'],2],
+['Dụng cụ nào phù hợp nhất để đo nhiệt độ của nước?',['Nhiệt kế.','Đồng hồ.','Thước.','Cân.'],0],
+['Một bạn đi học lúc 6 giờ 40 phút và đến trường lúc 7 giờ 25 phút. Thời gian đi từ nhà đến trường là bao nhiêu?',['0,75 giờ.','0,45 giờ.','0,5 giờ.','1,25 giờ.'],0],
+['Khí nào chiếm tỉ lệ thể tích lớn nhất trong không khí?',['Oxygen.','Nitrogen.','Hydrogen.','Carbon dioxide.'],1],
+['Úp kín một bình thủy tinh lên cây nến đang cháy, sau một thời gian nến tắt. Nguyên nhân chủ yếu là gì?',['Không khí thoát hết ra ngoài.','Bình thủy tinh nóng lên.','Nhiệt độ trong bình giảm.','Oxygen không còn đủ duy trì sự cháy.'],3],
+['Lõi dây điện thường được làm bằng đồng chủ yếu vì đồng có tính chất nào?',['Đàn hồi tốt.','Dẫn điện tốt.','Dễ vỡ.','Không thấm nước.'],1],
+['Nhóm thực phẩm nào sau đây giàu lipid?',['Gạo, đậu, sữa.','Thịt, cá, trứng.','Bơ, mỡ, dầu ăn.','Trứng, gạo, cá.'],2],
+['Khi pha cà phê phin, bã cà phê được giữ lại còn nước cà phê chảy xuống cốc. Phương pháp tách chất nào được áp dụng?',['Lọc.','Chiết.','Cô cạn.','Chưng cất.'],0],
+['Tế bào là đơn vị cấu tạo cơ bản của',['mọi nguyên liệu.','mọi cơ thể sống.','mọi vật liệu.','mọi vật thể.'],1],
+['Bào quan nào giúp tế bào lá cây thực hiện quá trình quang hợp?',['Nhân tế bào.','Chất tế bào.','Lục lạp.','Màng tế bào.'],2],
+['Các cấp độ tổ chức của cơ thể đa bào được sắp xếp theo thứ tự từ thấp đến cao',['tế bào → cơ quan → mô → hệ cơ quan → cơ thể.','mô → tế bào → cơ quan → hệ cơ quan → cơ thể.','tế bào → mô → cơ quan → hệ cơ quan → cơ thể.','tế bào → mô → hệ cơ quan → cơ quan → cơ thể.'],2],
+['Hỗn hợp nào sau đây là dung dịch?',['Nước muối đã hòa tan hoàn toàn.','Nước pha bột mì.','Dầu ăn lắc với nước.','Nước phù sa.'],0],
+['Ví dụ nào sau đây là huyền phù?',['Nước đường đã hòa tan hết.','Nước pha bột phấn.','Nước muối đã hòa tan hết.','Giấm ăn.'],1],
+['Khi lắc mạnh dầu ăn với nước, các giọt dầu phân tán trong nước tạo thành loại hỗn hợp nào?',['Dung dịch.','Chất tinh khiết.','Huyền phù.','Nhũ tương.'],3],
+['Muốn tách hai chất lỏng không hòa tan vào nhau, phương pháp thích hợp nhất là',['lọc.','cô cạn.','chiết bằng phễu chiết.','dùng nam châm.'],2],
+['Thành phần nào có ở tế bào thực vật điển hình nhưng không có ở tế bào động vật điển hình?',['Màng tế bào.','Chất tế bào.','Nhân tế bào.','Thành tế bào.'],3],
+['Trong các sinh vật sau, sinh vật nào là cơ thể đơn bào?',['Cây lúa.','Con mèo.','Trùng giày.','Cây hoa hồng.'],2],
+['Tập hợp nhiều tế bào có hình dạng, cấu tạo tương tự, cùng thực hiện một chức năng nhất định được gọi là',['mô.','cơ quan.','hệ cơ quan.','cơ thể.'],0],
+['Muốn thu lại muối ăn đã hòa tan trong nước muối, ta nên sử dụng phương pháp nào?',['Lọc.','Chiết.','Cô cạn.','Dùng nam châm.'],2]];
+var TF=[{t:'Xét các phát biểu về tế bào và thực hành quan sát tế bào.',s:[['Tất cả các cơ thể sinh vật đều được cấu tạo từ tế bào.',1],['Tế bào lá cây có khả năng quang hợp nhờ chứa lục lạp.',1],['Ban đầu có 4 tế bào cùng phân chia liên tiếp với số lần như nhau. Khi thu được 64 tế bào và không có tế bào nào chết thì số lần phân chia là 3.',0,'4 × 2ⁿ = 64 nên n = 4.'],['Khi quan sát tế bào biểu bì vảy hành, có thể sử dụng kính hiển vi quang học.',1]]},
+{t:'Xét các phát biểu về cơ thể sinh vật và tổ chức cơ thể đa bào.',s:[['Cơ thể đơn bào được cấu tạo từ một tế bào.',1],['Ở cơ thể đơn bào, một tế bào thực hiện tất cả các hoạt động sống cơ bản.',1],['Tim và các mạch máu phối hợp với nhau thực hiện chức năng vận chuyển máu, tạo thành hệ cơ quan.',1],['Khi quan sát trùng giày dưới kính hiển vi, thấy trùng giày di chuyển; điều đó chứng tỏ trùng giày là cơ thể đa bào.',0,'Di chuyển không chứng tỏ đa bào; trùng giày là cơ thể đơn bào.']]},
+{t:'Xét các nhận định về dung dịch, huyền phù, nhũ tương và phương pháp tách chất.',s:[['Nước muối có muối hòa tan hoàn toàn là dung dịch.',1],['Nước phù sa là hỗn hợp đồng nhất.',0,'Nước phù sa là huyền phù, không đồng nhất.'],['Dầu ăn lắc mạnh với nước có thể tạo thành nhũ tương không bền.',1],['Có thể dùng phương pháp lọc thông thường để thu muối ăn đã hòa tan trong nước.',0,'Muối đã tan nên lọc không tách được; phải cô cạn.']]}];
+var SA=[{t:'Hỗn hợp và tách chất.',s:[['Trong các chất và hỗn hợp: oxygen, nước cất, nước biển, nước đường, muối ăn tinh khiết, có bao nhiêu chất tinh khiết?',3],['Trong các hỗn hợp: nước muối, nước đường, nước phù sa, nước bột mì, dầu ăn lắc với nước, sữa, có bao nhiêu hỗn hợp là huyền phù?',2],['Trong các hỗn hợp: nước và cát, dầu ăn và nước, nước và bột phấn không tan, nước muối, nước và sỏi nhỏ, có bao nhiêu hỗn hợp dùng phương pháp lọc để tách chất rắn không tan?',3],['Cứ 1 000 g nước biển chứa khoảng 40 g muối hòa tan. Muốn thu được 6 kg muối bằng cô cạn cần bao nhiêu kg nước biển? (Thu được toàn bộ muối.)',150]]},
+{t:'Tế bào và cơ thể sinh vật.',s:[['Trong các thành phần: màng tế bào, chất tế bào, lục lạp, nhân tế bào, có bao nhiêu thành phần có ở cả tế bào động vật điển hình và tế bào lá cây điển hình?',3],['Có 4 tế bào cùng phân chia liên tiếp 3 lần. Thu được bao nhiêu tế bào con?',32],['Trong các cấp tổ chức: tế bào, mô, cơ quan, hệ cơ quan, cơ thể, có bao nhiêu cấp nằm giữa tế bào và cơ thể?',3],['Quan sát mẫu nước ao thấy 4 trùng giày, 3 trùng roi và 2 trùng biến hình. Có bao nhiêu cá thể là cơ thể đơn bào?',9]]},
+{t:'Đo lường, không khí và sinh vật.',s:[['Một bạn đi từ nhà lúc 6 giờ 55 phút và đến lớp lúc 7 giờ 35 phút. Thời gian đi học là bao nhiêu phút?',40],['Đổi 2,4 kg ra gam, kết quả bằng bao nhiêu gam?',2400],['Oxygen chiếm xấp xỉ 21% thể tích không khí. Trong 200 lít không khí có khoảng bao nhiêu lít oxygen?',42],['Trong các sinh vật: trùng roi, vi khuẩn, cây lúa, con cá chép, trùng giày, con mèo, có bao nhiêu cơ thể đơn bào?',3]]}];
+var ES=[['Trong giờ thực hành, một học sinh vô tình trộn lẫn vụn sắt, vụn đồng và muối ăn. Em hãy đề xuất phương án tách riêng từng chất ra khỏi hỗn hợp.','1. Dùng nam châm hút vụn sắt ra khỏi hỗn hợp.\n2. Cho hỗn hợp còn lại (đồng + muối) vào nước, khuấy cho muối tan, rồi lọc lấy vụn đồng.\n3. Cô cạn nước muối để thu lại muối ăn.'],
+['Ban đầu có 6 tế bào. Tất cả cùng phân chia liên tiếp 4 lần (mỗi lần một tế bào mẹ tạo hai tế bào con, không tế bào nào chết). Tính số tế bào thu được sau lần phân chia thứ tư.','Số tế bào = 6 × 2⁴ = 6 × 16 = 96 tế bào.'],
+['Sắp xếp các sinh vật sau vào hai nhóm cơ thể đơn bào và đa bào: trùng roi, cây hoa hồng, vi khuẩn, con mèo, trùng giày, cây lúa, trùng biến hình, con cá chép.','Đơn bào: trùng roi, vi khuẩn, trùng giày, trùng biến hình.\nĐa bào: cây hoa hồng, con mèo, cây lúa, con cá chép.'],
+['Phân biệt dung dịch, huyền phù và nhũ tương. Mỗi loại nêu một ví dụ trong đời sống.','Dung dịch: chất tan hòa tan hoàn toàn, đồng nhất (VD: nước muối).\nHuyền phù: các hạt chất rắn nhỏ lơ lửng, để yên sẽ lắng xuống (VD: nước phù sa, nước bột phấn).\nNhũ tương: các giọt chất lỏng nhỏ phân tán trong chất lỏng khác không hòa tan vào nhau (VD: dầu ăn lắc với nước, sữa).'],
+['Vẽ sơ đồ các cấp độ tổ chức của cơ thể đa bào từ thấp đến cao. Lấy một ví dụ đủ năm cấp độ ở cơ thể người.','Tế bào → Mô → Cơ quan → Hệ cơ quan → Cơ thể.\nVD: tế bào cơ tim → mô cơ tim → tim → hệ tuần hoàn → cơ thể người.']];
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function ix(a){return a.map(function(_,i){return i;});}
+function gx(h){if(G)clearInterval(G.tm);document.getElementById('g').innerHTML=(G?'<button class="btn y" data-a="menu" style="margin-bottom:12px">⬅ Trang chính Khoa học tự nhiên</button>':'')+h;if(G&&G.rec){var c=document.querySelector('#g .hero');if(c)c.insertAdjacentHTML('beforeend','<div style="color:var(--green);font-weight:700;margin-top:6px">🏅 Kỷ lục mới của bạn!</div>');}}
+function add(n){XP+=n;if(G)saveBest(G.g);}
+function bar(){return '<div class="pb"><i style="width:'+(G.i/G.n*100)+'%"></i></div>';}
+function mb(c,i,t){return '<button class="btn '+c+' mn" data-a="st" data-i="'+i+'">'+t+'</button>';}
+function gm(){if(G)clearInterval(G.tm);G=null;if(SEC){gmE();return;}gx('<div class="card"><div class="row"><span class="chip">⭐ '+XP+' XP</span><span class="chip">❌ '+WR.length+' câu sai</span></div><div class="note">Mỗi lần chơi, câu hỏi và đáp án đều được xáo trộn ngẫu nhiên.</div></div><div class="sec">⚡ ĐUA TỐC ĐỘ</div>'+mb('o','rc','⚡ Đua tốc độ · '+nR()+' câu · 15 giây/câu · 3 mạng')+'<div class="sec">PHẦN I – TRẮC NGHIỆM</div>'+mb('','mc','📝 Nhiều lựa chọn · '+MC.length+' câu')+(WR.length?mb('r','wr','🔁 Ôn câu đã sai ('+WR.length+')'):'')+mb('g','tf','✅ Đúng / Sai · '+TF.length+' tình huống')+mb('y','sa','🔢 Trả lời ngắn · '+SA.length+' nhóm')+'<div class="sec p">PHẦN II – TỰ LUẬN</div>'+mb('p','es','✍️ Tự luận · lật thẻ đáp án'));}
+function st(m){var i;if(m=='rc'){stR();return;}if(m.charAt(0)=='S'){stS(+m.slice(1));return;}
+ if(m=='mc'||m=='wr'){i=m=='mc'?ix(MC):WR.slice();if(!i.length)return;G={k:'mc',m:m,q:sh(i),n:i.length};}
+ else if(m=='es')G={k:'es',m:m,q:sh(ix(ES)),n:ES.length};
+ else{var D=m=='tf'?TF:SA;G={k:m,m:m,D:D,q:sh(ix(D)),n:D.length,tot:D.reduce(function(a,s){return a+s.s.length;},0)};}
+ G.i=0;G.ok=0;G.g=0;nq();}
+function nq(){G.k=='mc'?qMC():G.k=='es'?qES():qM();}
+function qMC(){var m=MC[G.q[G.i]];G.o=sh([0,1,2,3]);G.d=0;
+ gx(bar()+(m[3]?'<div class="note pl" style="margin-bottom:10px">'+m[3]+'</div>':'')+'<div class="card"><b>Câu '+(G.i+1)+'/'+G.n+'.</b> '+m[0]+'</div>'+G.o.map(function(k,p){return '<button class="btn opt" id="o'+p+'" data-a="pick" data-i="'+p+'">'+L4[p]+'. '+m[1][k]+'</button>';}).join('')+'<div id="fb"></div>');}
+function nb(){return '<button class="btn g" data-a="nx">'+(G.i+1<G.n?'Tiếp ▶':'🏁 Xem kết quả')+'</button>';}
+function pick(p){if(G.d)return;G.d=1;var id=G.q[G.i],m=MC[id],r=G.o[p]==m[2],c;
+ G.o.forEach(function(k,q){var b=document.getElementById('o'+q);if(k==m[2])b.classList.add('ok');else if(q==p)b.classList.add('bad');});
+ if(r){G.ok++;G.g+=10;add(10);WR=WR.filter(function(x){return x!=id;});}else if(WR.indexOf(id)<0)WR.push(id);
+ document.getElementById('fb').innerHTML='<div class="note">'+(r?'✅ Chính xác! +10 XP':'❌ Chưa đúng. Đáp án đúng: '+L4[G.o.indexOf(m[2])]+'. '+m[1][m[2]])+'</div>'+nb();}
+function qM(){var s=G.D[G.q[G.i]],tf=G.k=='tf';G.it=sh(ix(s.s));G.a={};G.d=0;
+ var h=bar()+'<div class="card"><b>Nhóm '+(G.i+1)+'/'+G.n+'.</b> '+s.t+'</div>';
+ G.it.forEach(function(k,p){h+='<div class="card"><div>'+'abcd'[p]+') '+s.s[k][0]+'</div>'+(tf?'<div class="row" style="margin-top:8px"><button class="btn g" id="b'+p+'_1" data-a="tg" data-i="'+p+'_1">Đúng</button><button class="btn r" id="b'+p+'_0" data-a="tg" data-i="'+p+'_0">Sai</button></div>':'<input type="text" id="in'+p+'" placeholder="Nhập đáp án" autocomplete="off">')+'<div id="r'+p+'"></div></div>';});
+ gx(h+'<div id="fb"><button class="btn y" data-a="chk">Chấm điểm</button></div>');}
+function tg(i){if(G.d)return;var a=i.split('_');G.a[a[0]]=+a[1];document.getElementById('b'+a[0]+'_1').classList.toggle('dim',a[1]!=1);document.getElementById('b'+a[0]+'_0').classList.toggle('dim',a[1]!=0);}
+function chk(){if(G.d)return;var s=G.D[G.q[G.i]],tf=G.k=='tf',V=[],p,c=0;
+ for(p=0;p<G.it.length;p++){V[p]=tf?G.a[p]:document.getElementById('in'+p).value.trim().replace(',','.');if(V[p]===undefined||V[p]===''){document.getElementById('fb').innerHTML='<div class="note" style="border-left-color:var(--red)">⚠️ Hãy trả lời đủ các ý rồi mới chấm nhé.</div><button class="btn y" data-a="chk">Chấm điểm</button>';return;}}
+ G.d=1;
+ for(p=0;p<G.it.length;p++){var it=s.s[G.it[p]],r=tf?V[p]==it[1]:eq(V[p],it[1]);if(r)c++;document.getElementById('r'+p).innerHTML='<div class="note" style="border-left-color:'+(r?'var(--green)':'var(--red)')+'">'+(r?'✅ Đúng':'❌ Sai')+' · Đáp án: '+(tf?(it[1]?'Đúng':'Sai'):sa(it[1]))+(it[2]?' — '+it[2]:'')+'</div>';}
+ var pt=tf?5:8;G.ok+=c;G.g+=c*pt;add(c*pt);
+ document.getElementById('fb').innerHTML='<div class="note">Được '+c+'/'+G.it.length+' ý · +'+c*pt+' XP</div>'+nb();}
+function qES(){var e=ES[G.q[G.i]];
+ gx(bar()+'<div class="card"><b>Câu '+(G.i+1)+'/'+G.n+'.</b><div class="pl" style="margin-top:6px">'+e[0]+'</div></div><div id="fb"><button class="btn p" data-a="flip">👀 Lật xem đáp án mẫu</button></div>');}
+function flip(){var e=ES[G.q[G.i]];document.getElementById('fb').innerHTML='<div class="note pl">'+e[1]+'</div><div class="row" style="margin-top:10px"><button class="btn g" data-a="yes">✔ Mình làm đúng</button><button class="btn r" data-a="no">✖ Cần ôn lại</button></div>';}
+function nx(){G.i++;if(G.k=='rc'){if(G.lv<=0||G.i>=G.n)endR();else qR();return;}if(G.i<G.n)nq();else end();}
+function end(){saveBest(G.g);var tot=G.k=='tf'||G.k=='sa'?G.tot:G.n,p=Math.round(G.ok/tot*100);
+ gx('<div class="card hero"><div style="font-size:54px">'+(p>=80?'🏆':p>=50?'👍':'💪')+'</div><div class="logo" style="font-size:19px">HOÀN THÀNH!</div><div>Đúng '+G.ok+'/'+tot+' ('+p+'%)</div><div style="color:var(--yellow);font-weight:700;margin-top:6px">+'+G.g+' XP trong lượt này</div><div style="color:var(--mut);margin-top:4px">Tổng: '+XP+' XP</div></div><div class="row"><button class="btn g" data-a="again">🔄 Chơi lại (xáo mới)</button><button class="btn y" data-a="menu">🎮 Chọn chế độ</button></div>');}
+function stR(){var R=[];MC.forEach(function(_,i){R.push({t:'m',i:i});});
+ TF.forEach(function(s,a){s.s.forEach(function(_,b){R.push({t:'f',a:a,b:b});});});
+ SA.forEach(function(s,a){s.s.forEach(function(_,b){R.push({t:'s',a:a,b:b});});});
+ G={k:'rc',m:'rc',q:sh(R),n:R.length,i:0,ok:0,g:0,lv:3,sk:0,best:0,dn:0};qR();}
+function qR(){var r=G.q[G.i],x,h;G.d=0;G.t=15;G.o=sh([0,1,2,3]);
+ h=bar()+'<div class="row" style="margin-bottom:10px"><span class="chip" id="tm">⏱ 15s</span><span class="chip">'+'❤️'.repeat(G.lv)+'</span><span class="chip">🔥 '+G.sk+'</span><span class="chip">⭐ '+G.g+' XP</span></div>';
+ if(r.t=='m'){x=MC[r.i];h+=(x[3]?'<div class="note pl" style="margin-bottom:10px">'+x[3]+'</div>':'')+'<div class="card"><b>Câu '+(G.i+1)+'/'+G.n+'.</b> '+x[0]+'</div>'+G.o.map(function(k,p){return '<button class="btn opt" id="o'+p+'" data-a="rp" data-i="'+p+'">'+L4[p]+'. '+x[1][k]+'</button>';}).join('');}
+ else{var S=(r.t=='f'?TF:SA)[r.a];x=S.s[r.b];h+='<div class="card"><b>Câu '+(G.i+1)+'/'+G.n+'.</b> <span style="color:var(--mut)">'+S.t+'</span><div style="margin-top:6px">'+x[0]+'</div></div>'+(r.t=='f'?'<div class="row"><button class="btn g" data-a="rp" data-i="1">Đúng</button><button class="btn r" data-a="rp" data-i="0">Sai</button></div>':'<input type="text" id="rin" placeholder="Nhập đáp án" autocomplete="off"><button class="btn y" data-a="rs" style="margin-top:8px">Trả lời</button>');}
+ gx(h+'<div id="fb" style="margin-top:10px"></div>');
+ G.tm=setInterval(function(){G.t--;var e=document.getElementById('tm');if(e){e.textContent='⏱ '+G.t+'s';if(G.t<=5)e.style.background='var(--red)';}if(G.t<=0)rAns(-1);},1000);}
+function rAns(v){if(G.d)return;G.d=1;clearInterval(G.tm);var r=G.q[G.i],ok=false,cor,x,pt=0,ri=document.getElementById('rin');
+ if(ri)ri.disabled=true;
+ if(r.t=='m'){x=MC[r.i];ok=v>=0&&G.o[v]==x[2];cor=L4[G.o.indexOf(x[2])]+'. '+x[1][x[2]];
+  G.o.forEach(function(k,q){var b=document.getElementById('o'+q);if(b){if(k==x[2])b.classList.add('ok');else if(q==v)b.classList.add('bad');}});
+  if(ok)WR=WR.filter(function(y){return y!=r.i;});else if(WR.indexOf(r.i)<0)WR.push(r.i);}
+ else{x=(r.t=='f'?TF:SA)[r.a].s[r.b];ok=r.t=='f'?v===x[1]:(v!==-1&&eq(v,x[1]));cor=r.t=='f'?(x[1]?'Đúng':'Sai'):sa(x[1]);if(x[2])cor+=' — '+x[2];}
+ if(ok){G.ok++;G.sk++;G.best=Math.max(G.best,G.sk);pt=10+(G.sk>=3?5:0);G.g+=pt;add(pt);}else{G.sk=0;G.lv--;}
+ G.dn=G.i+1;
+ document.getElementById('fb').innerHTML='<div class="note">'+(ok?'✅ Đúng! +'+pt+' XP':v===-1?'⏰ Hết giờ! −1 mạng ':'❌ Sai! −1 mạng ')+'<br>Đáp án: '+cor+'<br>Còn lại: '+(G.lv>0?'❤️'.repeat(G.lv):'0 mạng')+'</div><button class="btn g" data-a="nx">'+(G.lv<=0?'💀 Xem kết quả':G.i+1>=G.n?'🏁 Xem kết quả':'Câu tiếp ▶')+'</button>';}
+function endR(){saveBest(G.g);var d=G.dn,p=d?Math.round(G.ok/d*100):0,w=G.lv<=0;
+ gx('<div class="card hero"><div style="font-size:54px">'+(w?'💀':p>=80?'🏆':'👍')+'</div><div class="logo" style="font-size:19px">'+(w?'HẾT MẠNG!':'VỀ ĐÍCH!')+'</div><div>Đúng '+G.ok+'/'+d+' câu đã làm ('+p+'%)</div><div>🔥 Chuỗi đúng dài nhất: '+G.best+'</div><div style="color:var(--yellow);font-weight:700;margin-top:6px">+'+G.g+' XP trong lượt này</div><div style="color:var(--mut)">Tổng: '+XP+' XP</div></div><div class="row"><button class="btn g" data-a="again">🔄 Đua lại (xáo mới)</button><button class="btn y" data-a="menu">🎮 Chọn chế độ</button></div>');}
+var XPS={},WRS={},SID=null;
+function nz(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]/g,'');}
+function eq(v,a){if(typeof a=='number')return Number(v)==a;return [].concat(a).some(function(y){return nz(y)==nz(v);});}
+function sa(a){return typeof a=='number'?a:[].concat(a)[0];}
+function nR(){return MC.length+TF.concat(SA).reduce(function(a,s){return a+s.s.length;},0);}
+var CN={MC:[['Vai trò nào sau đây không phải của nhà ở?',['Che chở con người.','Phục vụ sinh hoạt.','Cung cấp chất dinh dưỡng.','Bảo vệ con người.'],2],
+['Nhóm nào gồm các vật liệu xây dựng tự nhiên?',['Gỗ, cát, đá.','Thép, kính.','Xi măng, gạch.','Kính, nhựa.'],0],
+['Đặc điểm của ngôi nhà thông minh là',['Tốn nhiều năng lượng.','Không có hệ thống điều khiển.','Thiếu an toàn.','Tiện ích, an ninh, tiết kiệm năng lượng.'],3],
+['Nhóm thực phẩm nào giàu chất đạm?',['Gạo, khoai, ngô.','Thịt, cá, trứng.','Bơ, mỡ, dầu ăn.','Đường, mật ong.'],1],
+['Chất nào là nguồn cung cấp năng lượng chủ yếu cho hoạt động cơ thể?',['Vitamin.','Chất khoáng.','Chất tinh bột, chất đường.','Chất xơ.'],2],
+['Chất béo có vai trò nào sau đây?',['Cung cấp năng lượng, giúp chuyển hoá một số vitamin.','Chỉ giúp sáng mắt.','Chỉ giúp tiêu hoá.','Không cung cấp năng lượng.'],0],
+['Thực phẩm có vai trò chủ yếu là',['Chỉ giúp no bụng.','Cung cấp chất dinh dưỡng giúp cơ thể phát triển cân đối, khoẻ mạnh.','Chỉ cung cấp nước.','Chỉ giúp tăng cân.'],1],
+['Phương pháp nào dùng để bảo quản thực phẩm?',['Luộc, kho.','Rán, nướng.','Làm lạnh, làm khô, ướp.','Trộn hỗn hợp, luộc.'],2],
+['Việc làm nào không đảm bảo an toàn vệ sinh thực phẩm?',['Rửa tay trước khi chế biến.','Che đậy thực phẩm.','Để riêng thức ăn sống và chín.','Dùng chung thớt cho thực phẩm sống và chín.'],3],
+['Hai phương pháp chế biến không sử dụng nhiệt là',['Luộc, kho.','Trộn hỗn hợp, muối chua.','Rán, nướng.','Kho, muối chua.'],1],
+['Ưu điểm của phương pháp luộc là',['Đơn giản, dễ thực hiện.','Món ăn nhiều chất béo.','Món ăn dễ cháy.','Thời gian chế biến lâu.'],0],
+['Quy trình làm salad hoa quả gồm',['Trộn → Sơ chế → Trình bày.','Sơ chế → Trình bày → Trộn.','Sơ chế → Trộn → Trình bày.','Trình bày → Trộn.'],2],
+['Bữa ăn hợp lí cần đảm bảo',['Chỉ có món thịt.','Càng nhiều chất béo càng tốt.','Chỉ có rau và quả.','Đa dạng thực phẩm, tỉ lệ thích hợp.'],3]],
+TF:[{t:'Thực phẩm và dinh dưỡng.',s:[['Thịt, cá, trứng, sữa có nguồn gốc thực vật.',0,'Đây là thực phẩm có nguồn gốc động vật.'],['Ngô, khoai cung cấp nhiều chất tinh bột.',1],['Chất béo chỉ có tác dụng cung cấp năng lượng.',0,'Chất béo còn giúp chuyển hoá một số vitamin.'],['Vitamin và chất khoáng rất cần thiết cho cơ thể.',1]]},
+{t:'Bảo quản và chế biến thực phẩm.',s:[['Phơi khô là một phương pháp bảo quản thực phẩm.',1],['Nướng làm chín thực phẩm bằng sức nóng trực tiếp của nguồn nhiệt.',1],['Bảo quản thực phẩm nhằm làm thực phẩm nhanh hư hỏng.',0,'Bảo quản giúp thực phẩm lâu hư hỏng.'],['Có thể dùng chung dao, thớt cho thực phẩm sống và chín.',0,'Phải dùng riêng để tránh nhiễm khuẩn chéo.']]},
+{t:'Ăn uống khoa học và bữa ăn gia đình.',s:[['Nên ăn đủ ba bữa chính mỗi ngày, không bỏ bữa sáng.',1],['Chỉ cần ăn đủ chất đạm và chất béo là đủ dinh dưỡng.',0,'Cần đủ các nhóm chất và đa dạng thực phẩm.'],['Khi xây dựng thực đơn cần chú ý nhu cầu dinh dưỡng của các thành viên.',1],['Nên ăn nhiều món rán, nướng hằng ngày.',0,'Nên hạn chế vì nhiều chất béo, dễ cháy khét.']]}],
+SA:[{t:'Xây dựng nhà ở và dinh dưỡng. Điền từ hoặc cụm từ thích hợp.',s:[['Các bước chính xây dựng nhà ở: thiết kế, ..., hoàn thiện.','thi công'],['Chất xơ hỗ trợ hệ ... của cơ thể.','tiêu hóa'],['Vitamin có vai trò tăng cường hệ ... của cơ thể.','miễn dịch'],['Bảo quản thực phẩm giúp kéo dài thời gian ... và đảm bảo chất lượng, chất dinh dưỡng của thực phẩm.',['sử dụng','bảo quản']]]},
+{t:'Bảo quản thực phẩm.',s:[['Làm lạnh bảo quản thực phẩm ở nhiệt độ từ ... °C (điền số nhỏ).',0,'Làm lạnh: từ 0 đến 10 °C.'],['Làm lạnh bảo quản thực phẩm ở nhiệt độ đến ... °C (điền số lớn).',10,'Làm lạnh: từ 0 đến 10 °C.'],['Làm khô là phương pháp làm bay hơi ... có trong thực phẩm.','nước']]}],
+ES:[['Kể tên các nhóm thực phẩm chính; nêu vai trò và ví dụ của từng nhóm.','Chất đạm: xây dựng cơ thể (thịt, cá, trứng, sữa, đậu).\nChất béo: cung cấp năng lượng, giúp chuyển hoá một số vitamin (dầu ăn, mỡ, bơ).\nTinh bột, đường: nguồn năng lượng chủ yếu (gạo, ngô, khoai, mật ong).\nVitamin, chất khoáng: tăng đề kháng, cơ thể khoẻ mạnh (rau, củ, quả).\nChất xơ: hỗ trợ tiêu hoá (rau xanh, ngũ cốc nguyên hạt).'],
+['Nêu vai trò của bảo quản, chế biến thực phẩm và các biện pháp đảm bảo an toàn vệ sinh thực phẩm trong gia đình.','Bảo quản: kéo dài thời gian sử dụng, giữ chất lượng và chất dinh dưỡng.\nChế biến: làm chín, tạo hương vị, dễ tiêu hoá, món ăn đa dạng.\nAn toàn vệ sinh: rửa tay, rửa sạch thực phẩm, dụng cụ sạch; để riêng đồ sống và chín; nấu chín kĩ; che đậy; bảo quản đúng cách; dùng thực phẩm còn hạn, rõ nguồn gốc.'],
+['Thế nào là phương pháp rán? Nêu ưu điểm, hạn chế. So sánh với luộc, kho và nướng về cách làm, ưu điểm, hạn chế.','Rán: làm chín thực phẩm trong dầu mỡ đun nóng. Ưu: thơm, giòn, chín nhanh. Hạn chế: nhiều chất béo, dễ cháy khét.\nLuộc: làm chín trong nước sôi. Ưu: đơn giản, ít béo. Hạn chế: món nhạt, mất chất tan trong nước.\nKho: làm chín mềm trong nước có gia vị, lửa nhỏ. Ưu: đậm đà, để được lâu. Hạn chế: lâu, thường mặn.\nNướng: làm chín bằng sức nóng trực tiếp. Ưu: thơm đặc trưng. Hạn chế: dễ cháy, cháy xém không tốt cho sức khoẻ.'],
+['Thế nào là bữa ăn hợp lí? Xây dựng thực đơn một bữa ăn gia đình đảm bảo tiêu chí của bữa ăn hợp lí và giải thích lựa chọn.','Bữa ăn hợp lí: đủ năng lượng và các nhóm chất, đa dạng thực phẩm, tỉ lệ thích hợp, phù hợp nhu cầu từng người, an toàn vệ sinh.\nThực đơn mẫu: cơm trắng; cá kho; rau muống luộc; canh bí nấu thịt; cam tráng miệng.\nGiải thích: cơm (tinh bột), cá và thịt (đạm), dầu ăn khi chế biến (béo), rau và cam (vitamin, chất khoáng, chất xơ); có luộc, kho, nấu canh nên đa dạng và ít rán.']]};
+var DL={MC:[['Vật chất nóng chảy khi phun lên bề mặt gọi là gì?',['Dung nham','Phù sa','Nước ngầm','Đất sét'],0],
+['Nguyên nhân chủ yếu gây động đất là gì?',['Nước bốc hơi','Mảng kiến tạo dịch chuyển','Mưa kéo dài','Gió mạnh'],1],
+['Khi đang trong lớp học có động đất, nên làm gì?',['Chạy tới cửa kính','Dùng thang máy','Trú dưới bàn chắc, bảo vệ đầu','Đứng cạnh tủ cao'],2],
+['Địa hình đồi thường có đặc điểm nào?',['Đỉnh nhọn, sườn dốc','Mặt phẳng, vách đứng','Cao trên 500 m','Đỉnh tròn, sườn thoải'],3],
+['Địa hình mặt khá bằng phẳng, cao 700 m, sườn dốc là gì?',['Cao nguyên','Đồng bằng','Đồi thấp','Bãi bồi'],0],
+['Khoáng sản nào thuộc nhóm năng lượng?',['Đá vôi','Dầu mỏ','Quặng đồng','Muối mỏ'],1],
+['Khoáng sản nào thuộc nhóm kim loại?',['Than đá','Muối mỏ','Quặng sắt','Đá vôi'],2],
+['Vì sao cần sử dụng khoáng sản tiết kiệm?',['Có thể tạo lại rất nhanh','Không có giá trị kinh tế','Phân bố đều mọi nơi','Hình thành trong thời gian rất dài'],3],
+['Khí chiếm tỉ lệ lớn nhất gần mặt đất là gì?',['Nitơ','Oxy','Carbonic','Hơi nước'],0],
+['Oxy chiếm khoảng bao nhiêu phần trăm không khí gần mặt đất?',['78%','21%','50%','1%'],1],
+['Mây và mưa chủ yếu hình thành ở tầng nào?',['Bình lưu','Tầng nhiệt','Đối lưu','Tầng giữa'],2]],
+TF:[{t:'Khí áp và gió. Không khí có trọng lượng. Hai khu vực A và B cùng độ cao có khí áp lần lượt 1 018 mb và 998 mb (giả định).',s:[['Khí áp là sức ép của khí quyển lên một đơn vị diện tích mặt đất.',1],['Khí áp được đo bằng nhiệt kế.',0,'Khí áp được đo bằng khí áp kế.'],['Sự chênh lệch khí áp là điều kiện hình thành gió.',1],['Gió có xu hướng thổi từ B đến A.',0,'Gió thổi từ nơi khí áp cao (A) đến nơi khí áp thấp (B).']]},
+{t:'Hơi nước trong không khí được cung cấp từ bề mặt nước, đất và sinh vật. Khi không khí bão hòa bị lạnh đi, hơi nước có thể ngưng tụ.',s:[['Ẩm kế dùng để đo độ ẩm.',1],['Không khí bão hòa có độ ẩm 100%.',1],['Mây hình thành do hơi nước ngưng tụ.',1],['Các hạt nước càng nhỏ và nhẹ càng dễ rơi xuống thành mưa.',0,'Hạt nước phải đủ lớn và nặng mới rơi xuống thành mưa.']]},
+{t:'Bản tin dự báo: sáng trời nhiều mây, trưa nắng, chiều có mưa; nhiệt độ thấp nhất 18 °C, cao nhất 26 °C (giả định).',s:[['Bản tin mô tả thời tiết.',1],['Khí hậu được xác định chỉ từ một ngày.',0,'Khí hậu là thời tiết lặp lại nhiều năm.'],['Thời tiết có thể thay đổi trong ngày.',1],['Chênh lệch nhiệt độ cao nhất và thấp nhất là 6 °C.',0,'26 − 18 = 8 °C.']]}],
+SA:[{t:'Câu 7. Trạm khí tượng Láng ngày 25/7/2019 đo được 27, 27, 32, 30 °C.',s:[['Nhiệt độ trung bình ngày là bao nhiêu °C?',29,'(27 + 27 + 32 + 30) : 4 = 29 °C.'],['Chênh lệch nhiệt độ cao nhất – thấp nhất là bao nhiêu °C?',5,'32 − 27 = 5 °C.']]},
+{t:'Câu 8. Một trạm đo được 19, 23, 31, 27 °C (giả định).',s:[['Nhiệt độ trung bình ngày là bao nhiêu °C?',25,'(19 + 23 + 31 + 27) : 4 = 25 °C.'],['Chênh lệch nhiệt độ là bao nhiêu °C?',12,'31 − 19 = 12 °C.']]},
+{t:'Câu 9. Trong tầng đối lưu, chân núi có nhiệt độ 28 °C. Áp dụng mức giảm trung bình 0,6 °C cho mỗi 100 m.',s:[['Lên cao 1 000 m thì nhiệt độ giảm bao nhiêu °C?',6,'0,6 × 10 = 6 °C.'],['Điểm cao hơn 1 000 m có nhiệt độ khoảng bao nhiêu °C?',22,'28 − 6 = 22 °C.']]},
+{t:'Câu 4. A có 1 030 mb, B có 1 010 mb ở cùng độ cao.',s:[['Chênh lệch khí áp giữa A và B là bao nhiêu mb?',20],['Gió có xu hướng thổi từ khu vực nào (A hay B) đến khu vực còn lại?','A','Gió thổi từ khí áp cao đến khí áp thấp.']]}],
+ES:[['Phân biệt núi và đồi; nêu hai việc nên làm khi xảy ra động đất trong lớp.','Núi: độ cao thường trên 500 m, đỉnh nhọn, sườn dốc.\nĐồi: thấp hơn (thường dưới 200 m), đỉnh tròn, sườn thoải.\nKhi động đất trong lớp: trú dưới bàn chắc, bảo vệ đầu; tránh xa cửa kính, tủ cao; không dùng thang máy; ra nơi trống theo hướng dẫn của thầy cô khi hết rung.'],
+['Phân biệt cao nguyên và đồng bằng; kể tên mỗi nhóm khoáng sản một ví dụ.','Cao nguyên: cao (thường trên 500 m), mặt khá bằng phẳng, sườn dốc.\nĐồng bằng: thấp, mặt bằng phẳng hoặc gợn sóng nhẹ.\nKhoáng sản: năng lượng (dầu mỏ, than đá); kim loại (quặng sắt, quặng đồng); phi kim loại (đá vôi, muối mỏ).'],
+['Trình bày đặc điểm chính của tầng đối lưu và tầng bình lưu.','Tầng đối lưu: sát mặt đất, tập trung phần lớn không khí và hơi nước; nhiệt độ giảm theo độ cao; là nơi hình thành mây, mưa và các hiện tượng thời tiết.\nTầng bình lưu: nằm trên tầng đối lưu, không khí loãng hơn, có lớp ozone hấp thụ tia cực tím; hầu như không có mây, mưa.'],
+['Nêu khái niệm khí áp, gió. Nếu A có 1 030 mb, B có 1 010 mb ở cùng độ cao, gió có xu hướng thổi từ đâu đến đâu?','Khí áp: sức ép của khí quyển lên một đơn vị diện tích bề mặt Trái Đất.\nGió: sự chuyển động của không khí từ nơi khí áp cao đến nơi khí áp thấp.\nA (1 030 mb) cao hơn B (1 010 mb) nên gió thổi từ A đến B.'],
+['Mô tả quá trình hình thành mây và mưa.','Nước ở biển, sông, hồ, đất và sinh vật bốc hơi thành hơi nước, bay lên cao.\nGặp lạnh, hơi nước ngưng tụ thành các hạt nước nhỏ li ti, tạo thành mây.\nCác hạt nước lớn dần, đủ nặng thì rơi xuống thành mưa.'],
+['Phân biệt thời tiết và khí hậu; cho mỗi loại một ví dụ.','Thời tiết: trạng thái khí quyển ở một nơi trong thời gian ngắn, luôn thay đổi (VD: chiều nay Hà Nội có mưa).\nKhí hậu: thời tiết lặp đi lặp lại ở một nơi trong nhiều năm, ổn định (VD: Hà Nội có mùa hè nóng ẩm, mưa nhiều).'],
+['Trạm khí tượng Láng ngày 25/7/2019 đo được 27, 27, 32, 30 °C. Tính nhiệt độ trung bình và chênh lệch cao nhất – thấp nhất.','Nhiệt độ trung bình = (27 + 27 + 32 + 30) : 4 = 29 °C.\nChênh lệch = 32 − 27 = 5 °C.'],
+['Một trạm đo được 19, 23, 31, 27 °C (giả định). Tính nhiệt độ trung bình ngày và chênh lệch nhiệt độ.','Nhiệt độ trung bình = (19 + 23 + 31 + 27) : 4 = 25 °C.\nChênh lệch = 31 − 19 = 12 °C.'],
+['Trong tầng đối lưu, chân núi có nhiệt độ 28 °C. Điểm cao hơn 1 000 m có nhiệt độ khoảng bao nhiêu nếu áp dụng mức giảm trung bình trong SGK?','Cứ lên cao 100 m, nhiệt độ giảm khoảng 0,6 °C.\n1 000 m giảm: 0,6 × 10 = 6 °C.\nNhiệt độ khoảng: 28 − 6 = 22 °C.']]};
+var LS={MC:[['Nền văn minh Ấn Độ cổ đại hình thành đầu tiên trên lưu vực sông nào?',['Sông Nin.','Sông Ấn.','Sông Hoàng Hà.','Sông Ti-grơ.'],1],
+['Đẳng cấp tăng lữ trong xã hội Ấn Độ cổ đại là',['Su-đra.','Vai-si-a.','Bra-man.','Ksa-tri-a.'],2],
+['Thành tựu toán học tiêu biểu của người Ấn Độ cổ đại là',['Hệ chữ số có số 0.','Chữ hình nêm.','Giấy pa-pi-rút.','La bàn.'],0],
+['Năm 221 TCN, ai đã thống nhất Trung Quốc?',['Lưu Bang.','Khổng Tử.','Hán Vũ Đế.','Tần Thủy Hoàng.'],3],
+['Hai giai cấp cơ bản của xã hội phong kiến Trung Quốc là',['Chủ nô và nô lệ.','Địa chủ và nông dân lĩnh canh.','Tăng lữ và chiến binh.','Thương nhân và thợ thủ công.'],1],
+['Ngành kinh tế có thế mạnh ở Hy Lạp cổ đại là',['Thủ công nghiệp và thương nghiệp.','Trồng lúa nước.','Trồng lúa trên đồng bằng phù sa rộng lớn.','Chăn nuôi du mục.'],0],
+['Công trình kiến trúc tiêu biểu của La Mã cổ đại là',['Kim tự tháp.','Đền Pác-tê-nông.','Đấu trường Cô-li-dê.','Vạn Lý Trường Thành.'],2],
+['Hai bộ sử thi I-li-át và Ô-đi-xê là thành tựu văn học của',['Ấn Độ.','Hy Lạp.','Trung Quốc.','La Mã.'],1],
+['Điều kiện tự nhiên thuận lợi cho nghề trồng lúa nước ở Đông Nam Á là',['Khí hậu lạnh quanh năm.','Nhiều hoang mạc.','Khí hậu khô hạn.','Khí hậu nhiệt đới gió mùa, nhiều sông ngòi.'],3],
+['Quốc gia sơ kì nào hình thành ở vùng hạ lưu sông Mê Công?',['Phù Nam.','La Mã.','Ma-ta-ram.','Hy Lạp.'],0],
+['Công trình kiến trúc tiêu biểu của Ai Cập cổ đại là',['Kim tự tháp.','Đền Pác-tê-nông.','Đấu trường Cô-li-dê.','Vạn Lý Trường Thành.'],0],
+['Hai tôn giáo từ Ấn Độ có ảnh hưởng sâu rộng ở Đông Nam Á thời kì cổ đại là',['Nho giáo và Đạo giáo.','Phật giáo và Hin-đu giáo.','Thiên Chúa giáo và Nho giáo.','Đạo giáo và Hin-đu giáo.'],1],
+['Nền văn minh Trung Quốc cổ đại hình thành gắn với hai dòng sông lớn nào?',['Sông Ấn và sông Hằng.','Sông Nin và sông Ti-grơ.','Sông Mê Công và sông Hồng.','Sông Hoàng Hà và sông Trường Giang.'],3],
+['Thành tựu nào sau đây là phát minh của người Trung Quốc cổ đại?',['Giấy.','Chữ hình nêm.','Hệ chữ số La Mã.','Đấu trường Cô-li-dê.'],0],
+['Thành bang tiêu biểu của Hy Lạp cổ đại là',['Phù Nam.','Ma-ga-đa.','A-ten.','Lạc Dương.'],2],
+['Điều kiện nào thuận lợi cho hoạt động buôn bán đường biển ở Đông Nam Á?',['Nằm sâu trong lục địa.','Nằm trên các tuyến đường biển nối liền Ấn Độ Dương và Thái Bình Dương.','Có khí hậu hàn đới.','Có nhiều hoang mạc rộng lớn.'],1],
+['Người đứng đầu nhà nước Ai Cập cổ đại được gọi là',['Thiên tử.','Hoàng đế La Mã.','Pha-ra-ông.','Lạc hầu.'],2]],
+TF:[{t:'Tư liệu: Địa hình Hy Lạp có sự xen kẽ giữa đồng bằng, đồi núi và cao nguyên. Bờ biển phía đông có nhiều vịnh và cảng tự nhiên, thuận lợi cho tàu thuyền qua lại. Những điều kiện tự nhiên này có ảnh hưởng quan trọng đến sự phát triển kinh tế của Hy Lạp cổ đại.',s:[['Địa hình Hy Lạp cổ đại có sự xen kẽ giữa đồng bằng và đồi núi.',1],['Điều kiện tự nhiên của Hy Lạp thuận lợi nhất cho nghề trồng lúa nước.',0,'Hy Lạp ít đồng bằng; thế mạnh là thủ công nghiệp và thương nghiệp đường biển.'],['Đường bờ biển có nhiều vịnh và cảng tự nhiên tạo điều kiện cho thương nghiệp đường biển ở Hy Lạp phát triển.',1],['Điều kiện tự nhiên có ảnh hưởng đến sự phát triển kinh tế của Hy Lạp cổ đại.',1]]},
+{t:'Tư liệu: Năm 221 TCN, nước Tần hoàn thành việc thống nhất Trung Quốc, chấm dứt thời Chiến Quốc. Trước đó, sự phát triển của chế độ sở hữu ruộng đất tư nhân khiến ruộng đất tập trung ngày càng nhiều vào tay địa chủ, trong khi nhiều nông dân bị mất ruộng đất.',s:[['Nước Tần hoàn thành việc thống nhất Trung Quốc vào năm 221 TCN.',1],['Người thống nhất Trung Quốc năm 221 TCN là Lưu Bang.',0,'Đó là Tần Thủy Hoàng.'],['Sự phát triển của chế độ sở hữu ruộng đất tư nhân góp phần làm gia tăng sự phân hóa xã hội.',1],['Việc ruộng đất tập trung vào tay địa chủ và nhiều nông dân mất ruộng là một trong những tiền đề hình thành quan hệ sản xuất phong kiến ở Trung Quốc.',1]]},
+{t:'Tư liệu: Nền văn minh Ai Cập cổ đại hình thành ở lưu vực sông Nin. Hằng năm, nước sông dâng lên, bồi đắp phù sa và cung cấp nước tưới cho đồng ruộng. Ở Lưỡng Hà, hai sông Ti-grơ và Ơ-phơ-rát cũng bồi đắp phù sa màu mỡ cho vùng hạ lưu. Những điều kiện tự nhiên ấy giúp nông nghiệp phát triển, góp phần vào sự hình thành của hai nền văn minh. Người Ai Cập sáng tạo chữ tượng hình và xây kim tự tháp. Ở Lưỡng Hà, người Xu-me phát triển chữ hình nêm.',s:[['Nền văn minh Ai Cập cổ đại gắn với sông Nin.',1],['Chữ hình nêm là thành tựu chữ viết của cư dân Ai Cập cổ đại.',0,'Chữ hình nêm là của người Xu-me ở Lưỡng Hà; Ai Cập có chữ tượng hình.'],['Nguồn nước và phù sa từ các dòng sông thuận lợi cho sản xuất nông nghiệp.',1],['Điều kiện tự nhiên ở Ai Cập và Lưỡng Hà không có ảnh hưởng đến sự hình thành các nền văn minh cổ đại.',0,'Sông ngòi và phù sa góp phần hình thành hai nền văn minh.']]}],
+SA:[{t:'Trung Quốc cổ đại.',s:[['Nước Tần thống nhất Trung Quốc vào năm bao nhiêu TCN? (điền số)',221],['Người thống nhất Trung Quốc năm đó là ai?',['Tần Thủy Hoàng']],['Nền văn minh Trung Quốc gắn với sông Hoàng Hà và sông nào?',['Trường Giang']]]},
+{t:'Ai Cập và Lưỡng Hà cổ đại.',s:[['Nền văn minh Ai Cập cổ đại hình thành ở lưu vực sông nào?',['Sông Nin','Nin']],['Người đứng đầu nhà nước Ai Cập cổ đại được gọi là gì?',['Pha-ra-ông']],['Ở Lưỡng Hà, người Xu-me phát triển loại chữ viết nào?',['Chữ hình nêm','Hình nêm']]]},
+{t:'Hy Lạp, La Mã và Ấn Độ cổ đại.',s:[['Hai bộ sử thi của Hy Lạp là Ô-đi-xê và ...?',['I-li-át']],['Công trình kiến trúc tiêu biểu của La Mã cổ đại là gì?',['Đấu trường Cô-li-dê','Cô-li-dê']],['Đẳng cấp tăng lữ trong xã hội Ấn Độ cổ đại là gì?',['Bra-man']],['Tên một thành bang tiêu biểu của Hy Lạp cổ đại?',['A-ten']]]}],
+ES:[['Nêu những thành tựu văn hóa tiêu biểu của Trung Quốc cổ đại.','Chữ viết: chữ giáp cốt, về sau là chữ khối.\nTư tưởng: Nho gia (Khổng Tử), Đạo gia, Pháp gia, Mặc gia.\nVăn học, sử học: Kinh Thi, Sở từ, Sử kí của Tư Mã Thiên.\nKhoa học – kĩ thuật: phát minh giấy, kĩ thuật in, la bàn, thuốc súng; thiên văn, lịch pháp, y học.\nKiến trúc: Vạn Lý Trường Thành, cung điện, lăng mộ.'],
+['Nêu những nét chính về tổ chức nhà nước thành bang ở Hy Lạp và nhà nước La Mã cổ đại.','Hy Lạp: thành bang là nhà nước nhỏ, gồm một đô thị và vùng nông thôn xung quanh, có chính quyền riêng. Ví dụ: A-ten (thể chế dân chủ chủ nô), Xpác-ta (quý tộc quân phiệt).\nLa Mã: ban đầu là nhà nước cộng hòa do quý tộc nắm quyền (Viện Nguyên lão, quan chấp chính); sau chuyển thành đế chế do hoàng đế đứng đầu, thống trị rộng lớn dựa trên chế độ chiếm hữu nô lệ.'],
+['Trình bày điều kiện tự nhiên và những nét chính về chế độ đẳng cấp ở Ấn Độ.','Điều kiện tự nhiên: lưu vực sông Ấn và sông Hằng, đồng bằng phù sa màu mỡ, khí hậu nhiệt đới gió mùa, thuận lợi cho nông nghiệp.\nChế độ đẳng cấp gồm: Bra-man (tăng lữ), Ksa-tri-a (quý tộc, chiến binh), Vai-si-a (nông dân, thương nhân, thợ thủ công), Su-đra (người nghèo, phục vụ). Địa vị cha truyền con nối, quy định nghiêm ngặt giữa các đẳng cấp.'],
+['Trình bày những thành tựu văn hóa tiêu biểu của Ai Cập và Lưỡng Hà cổ đại.','Ai Cập: chữ tượng hình viết trên giấy pa-pi-rút; toán học (hình học, đo đạc ruộng đất), thiên văn, lịch, y học (ướp xác); kiến trúc: Kim tự tháp, tượng Nhân sư.\nLưỡng Hà: chữ hình nêm (người Xu-me) viết trên đất sét; toán học, lịch theo Mặt Trăng; bộ luật Ham-mu-ra-bi; kiến trúc: đền tháp Di-cu-rát, Vườn treo Ba-bi-lon.'],
+['Có ý kiến cho rằng các dòng sông chỉ có vai trò cung cấp nước sinh hoạt cho cư dân Ai Cập và Lưỡng Hà cổ đại. Em có đồng ý không? Vì sao?','Em không đồng ý. Sông Nin chảy qua Ai Cập; Lưỡng Hà nằm giữa hai sông Ti-grơ và Ơ-phơ-rát.\nCác dòng sông không chỉ cấp nước sinh hoạt mà còn cấp nước tưới và bồi đắp phù sa, giúp đất màu mỡ, nông nghiệp phát triển.\nSông còn là tuyến giao thông, giao thương, thúc đẩy thương mại.\n=> Các dòng sông góp phần hình thành và phát triển hai nền văn minh Ai Cập và Lưỡng Hà.'],
+['Nếu được giới thiệu một thành tựu văn hóa của Hy Lạp và La Mã cổ đại với bạn bè, em sẽ chọn thành tựu nào? Vì sao?','Ví dụ: em chọn tượng lực sĩ ném đĩa của Hy Lạp, vì nó thể hiện khả năng sáng tạo và nghệ thuật của người Hy Lạp.\n(Có thể chọn thành tựu khác như Đấu trường Cô-li-dê, sử thi I-li-át và Ô-đi-xê, miễn nêu được lí do hợp lí.)']]};
+var GD={MC:[['Sự thật là:',['điều nhiều người cùng tin.','những gì có thật trong cuộc sống hiện thực.','điều có lợi cho bản thân.','ý kiến của người lớn.'],1],
+['Tôn trọng sự thật là:',['chỉ nói điều có lợi cho mình.','công nhận điều có thật; suy nghĩ, nói và làm theo đúng sự thật.','luôn đồng ý với số đông.','che giấu lỗi của bạn bè.'],1],
+['Hành vi nào thể hiện tôn trọng sự thật?',['Nhận lỗi khi làm hỏng đồ dùng của lớp.','Đổ lỗi cho bạn.','Bịa lí do để nghỉ học.','Sửa điểm trong bài kiểm tra.'],0],
+['Hành vi nào không tôn trọng sự thật?',['Báo cáo đúng sự việc.','Dũng cảm nhận lỗi.','Bịa chuyện về người khác.','Trung thực khi kiểm tra.'],2],
+['Biểu hiện của tôn trọng sự thật là suy nghĩ, nói và làm theo đúng',['sự thật.','sở thích.','niềm tin.','mệnh lệnh.'],0],
+['Vì sao cần tôn trọng sự thật?',['Để không bao giờ bị phê bình.','Để mọi người tin tưởng, gắn kết và bảo vệ điều đúng đắn.','Để luôn được điểm cao.','Để tránh mọi trách nhiệm.'],1],
+['Khi biết mình đã nói sai về bạn, em cần làm gì?',['Tiếp tục khẳng định điều sai.','Đổ lỗi cho người khác.','Đính chính thông tin và xin lỗi bạn.','Im lặng và chờ mọi người quên.'],2],
+['Cụm từ nào phù hợp để hoàn thành khái niệm tự lập: “Tự lập là tự làm lấy, tự giải quyết công việc của mình, tự lo liệu, tạo dựng cuộc sống cho mình, không trông chờ, dựa dẫm, ...”?',['phụ thuộc vào người khác.','tôn trọng lợi ích của tập thể.','tự giác, chủ động trong công việc.','kiên trì, nỗ lực vượt khó.'],0],
+['Cá nhân tự làm, tự giải quyết công việc, tự lo liệu, tạo dựng cuộc sống cho mình là biểu hiện của người có tính',['trung thành.','trung thực.','tự lập.','tiết kiệm.'],2],
+['Tôn trọng sự thật có đóng góp như thế nào trong việc bảo vệ pháp luật và công lý?',['Cung cấp chứng cứ đúng thực tế, giúp cơ quan chức năng xử lý đúng người đúng tội.','Giúp giảm bớt chi phí tố tụng tòa án.','Giúp người vi phạm trốn thoát hình phạt.','Làm kéo dài thời gian điều tra vụ án.'],0],
+['Câu ca dao, tục ngữ nào dưới đây nói về tinh thần tự lập, tự mình vươn lên?',['Muốn ăn gắp bỏ cho người.','Đèn nhà ai nhà nấy sáng.','Có công mài sắt, có ngày nên kim.','Muốn ăn phải lăn vào bếp.'],3],
+['Việc làm nào thể hiện tính tự lập?',['Tự chuẩn bị sách vở theo thời khóa biểu.','Chờ mẹ chuẩn bị mọi thứ.','Nhờ bạn làm hộ bài tập.','Chỉ làm việc khi bị nhắc.'],0],
+['Hành vi nào thể hiện sự ỷ lại?',['Tự dọn góc học tập.','Tự lập thời gian biểu.','Luôn chờ người khác làm hộ việc vừa sức.','Tự hoàn thành nhiệm vụ được giao.'],2],
+['Học sinh lớp 6 có thể rèn tính tự lập bằng cách:',['tự chăm sóc bản thân và làm việc nhà vừa sức.','để bố mẹ làm tất cả.','nhờ bạn làm bài.','chỉ học khi có người ngồi cạnh.'],0],
+['Tự lập có ý nghĩa gì?',['Giúp con người chủ động, tự tin và có trách nhiệm hơn.','Khiến con người không cần hợp tác.','Giúp không bao giờ mắc lỗi.','Cho phép làm mọi điều mình muốn.'],0],
+['Người tự lập thường:',['né tránh nhiệm vụ.','chủ động thực hiện công việc và chịu trách nhiệm.','phụ thuộc vào người khác.','chỉ làm khi được thưởng.'],1],
+['Tự lập có đồng nghĩa với việc từ chối mọi sự giúp đỡ không?',['Có, vì tự lập là tự làm tất cả.','Không, khi cần có thể hỏi, nhờ hướng dẫn phù hợp nhưng vẫn chủ động thực hiện.','Có, vì hỏi người khác là yếu kém.','Không, vì người khác phải làm thay.'],1],
+['Nội dung nào dưới đây không phải là biểu hiện của tôn trọng sự thật?',['Sẵn sàng bảo vệ sự thật.','Chối bỏ sự thật.','Luôn làm theo cái đúng.','Bảo vệ lẽ phải.'],1],
+['Thái độ ứng xử đúng đắn đối với các thông tin chưa được kiểm chứng trên mạng xã hội là',['không vội tin, kiểm tra nguồn tin và không tự ý chia sẻ lan truyền.','chia sẻ ngay lập tức để cảnh báo bạn bè.','bình luận chửi bới thông tin đó.','nhờ tất cả bạn bè cùng chia sẻ.'],0],
+['Nội dung nào dưới đây không phản ánh ý nghĩa của việc tôn trọng sự thật?',['Tôn trọng sự thật góp phần bảo vệ cho lẽ phải.','Tôn trọng sự thật giúp con người sống trung thực, được mọi người tin tưởng.','Tôn trọng sự thật giúp mọi người tin tưởng hơn.','Tôn trọng sự thật khiến cho các mối quan hệ xấu đi.'],3],
+['Việc làm nào dưới đây thể hiện người có tính tự lập?',['Luôn làm theo ý mình, không nghe người khác.','Có ý chí, nỗ lực vươn lên trong học tập.','Sẵn sàng làm mọi cách để đạt mục đích của mình.','Tự mình làm, không hợp tác với người khác.'],1],
+['Một bạn nói: “Tự lập là không cần ai cả.” Em nên hiểu thế nào?',['Bạn nói đúng.','Bạn nói chưa đúng vì tự lập vẫn cần hợp tác, học hỏi và nhờ hướng dẫn khi cần.','Tự lập là không nghe ai.','Tự lập là làm việc một mình trong mọi trường hợp.'],1],
+['Khi thấy một bài viết đăng tin giả về dịch bệnh trên Facebook cá nhân của bạn mình, em nên làm gì để thể hiện thái độ tôn trọng sự thật?',['Nhắn tin nhắc bạn xóa bài, giải thích đó là tin giả và không chia sẻ bài viết đó.','Nhấn nút “Chia sẻ” để mọi người cùng đọc.','Viết bình luận chửi bới xúc phạm bạn.','Mặc kệ vì không phải tài khoản của mình.'],0],
+['Hành động nào thể hiện đồng thời tính tự lập và trách nhiệm?',['Tự làm phần việc được giao đúng thời hạn.','Chờ người khác nhắc.','Nhờ bạn làm hộ.','Bỏ việc khi gặp khó khăn.'],0]],
+TF:[{t:'Hải vô ý làm vỡ cốc của lớp. Khi cô giáo hỏi, Hải chủ động nhận lỗi và xin phép khắc phục.',s:[['Hải đã thể hiện sự tôn trọng sự thật.',1],['Hải nên im lặng vì không ai nhìn thấy.',0,'Cần trung thực, nhận lỗi dù không ai thấy.'],['Dám nhận lỗi là biểu hiện của trung thực.',1],['Nói dối để tránh bị phê bình là việc nên làm.',0,'Nói dối là không tôn trọng sự thật.']]},
+{t:'Trang nghe tin một bạn lấy đồ của người khác nhưng chưa biết rõ sự việc. Trang đăng lại thông tin đó lên nhóm lớp.',s:[['Trang đã kiểm chứng thông tin trước khi chia sẻ.',0,'Trang chưa kiểm chứng mà đã đăng lại.'],['Chia sẻ thông tin chưa xác minh có thể gây ảnh hưởng đến người khác.',1],['Tôn trọng sự thật đòi hỏi không tùy tiện lan truyền điều chưa rõ.',1],['Vì nghe người khác kể nên Trang không chịu trách nhiệm về việc chia sẻ.',0,'Người chia sẻ vẫn phải chịu trách nhiệm.']]},
+{t:'Trong giờ kiểm tra, Quân thấy bạn xem tài liệu. Sau giờ, bạn nhờ Quân nói với cô rằng bạn không gian lận.',s:[['Quân nên nói sai sự thật để bảo vệ tình bạn.',0,'Không được nói sai sự thật.'],['Quân không nên xác nhận điều mình biết là sai.',1],['Quân có thể khuyên bạn nhận lỗi.',1],['Bao che cho hành vi sai trái không phải là tôn trọng sự thật.',1]]},
+{t:'Hân và Nam chứng kiến một người đi xe máy va vào người đi bộ rồi định rời đi, và yêu cầu hai bạn nói rằng người đi bộ tự ngã. Hai bạn bình tĩnh hỗ trợ người bị nạn, sau đó kể lại đúng những gì chứng kiến với người có trách nhiệm.',s:[['Hân và Nam cần kể đúng sự việc mình chứng kiến, không làm theo yêu cầu nói sai sự thật.',1],['Vì người gây va chạm yêu cầu nên Hân và Nam có thể kể sai sự việc để giúp người đó.',0,'Không được nói sai sự thật.'],['Việc Hân và Nam kể lại đúng những gì mình chứng kiến với người có trách nhiệm thể hiện thái độ tôn trọng sự thật.',1],['Khi chưa nắm rõ toàn bộ sự việc, Hân và Nam nên tự suy đoán nguyên nhân và khẳng định người gây va chạm cố ý.',0,'Không nên suy đoán, khẳng định điều chưa rõ.']]},
+{t:'Minh là học sinh lớp 6. Hằng ngày, Minh tự chuẩn bị sách vở theo thời khóa biểu, sắp xếp góc học tập và hoàn thành bài tập đúng thời hạn. Gặp bài khó, Minh chủ động hỏi thầy cô hoặc bạn bè để được hướng dẫn, sau đó tự hoàn thành bài. Ở nhà, Minh tự giác làm việc phù hợp với lứa tuổi.',s:[['Minh tự chuẩn bị sách vở và hoàn thành bài tập là những biểu hiện của tính tự lập.',1],['Người tự lập là người không bao giờ cần hỏi ý kiến hay nhờ người khác hướng dẫn.',0,'Tự lập vẫn có thể hỏi, nhờ hướng dẫn khi cần.'],['Khi gặp bài khó, Minh chủ động hỏi để được hướng dẫn rồi tự thực hiện là cách ứng xử phù hợp với tính tự lập.',1],['Để rèn luyện tính tự lập, Minh nên chờ bố mẹ nhắc nhở rồi mới làm các công việc cá nhân.',0,'Tự lập là chủ động, tự giác, không chờ nhắc.']]}],
+SA:[{t:'Tôn trọng sự thật. Điền từ hoặc cụm từ thích hợp.',s:[['Sự thật là những gì ... trong cuộc sống hiện thực.',['có thật']],['Tôn trọng sự thật là công nhận điều có thật; suy nghĩ, nói và làm theo đúng ...',['sự thật']],['Khi làm hỏng đồ của lớp, người tôn trọng sự thật cần dũng cảm ... lỗi.',['nhận']]]},
+{t:'Tự lập. Điền từ hoặc cụm từ thích hợp.',s:[['Tự lập là tự làm lấy, tự lo liệu công việc của mình, không trông chờ, ... vào người khác.',['dựa dẫm']],['Hành vi luôn chờ người khác làm hộ việc vừa sức là sự ... (một từ).',['ỷ lại']],['Tự lập có đồng nghĩa với việc từ chối mọi sự giúp đỡ không? (Có/Không)',['Không'],'Khi cần vẫn có thể hỏi, nhờ hướng dẫn nhưng phải chủ động thực hiện.']]},
+{t:'Thông tin và trách nhiệm.',s:[['Với thông tin chưa được kiểm chứng trên mạng, em cần ... nguồn tin trước khi chia sẻ.',['kiểm tra','kiểm chứng','xác minh']],['Dám nhận lỗi là biểu hiện của tính gì? (một từ)',['trung thực']]]}],
+ES:[['Thế nào là sự thật? Thế nào là tôn trọng sự thật? Nêu những biểu hiện của tôn trọng sự thật trong học tập và cuộc sống.','Sự thật: những gì có thật trong cuộc sống hiện thực.\nTôn trọng sự thật: công nhận, bảo vệ điều có thật; suy nghĩ, nói và làm theo đúng sự thật.\nBiểu hiện: trung thực khi kiểm tra; dũng cảm nhận lỗi; báo cáo đúng sự việc; không bịa chuyện, không bao che điều sai; không chia sẻ tin chưa kiểm chứng; bảo vệ lẽ phải.'],
+['Nêu ý nghĩa của việc tôn trọng sự thật.','Giúp con người sống trung thực, được mọi người tin tưởng.\nGắn kết các mối quan hệ.\nBảo vệ lẽ phải, góp phần bảo vệ pháp luật và công lý (cung cấp chứng cứ đúng thực tế).\nGóp phần xây dựng xã hội tốt đẹp và giúp bản thân tiến bộ.'],
+['Thế nào là tự lập? Nêu những biểu hiện và ý nghĩa của tính tự lập.','Tự lập: tự làm lấy, tự giải quyết công việc của mình, tự lo liệu, tạo dựng cuộc sống cho mình, không trông chờ, dựa dẫm vào người khác.\nBiểu hiện: tự chuẩn bị sách vở, tự giác học tập, làm việc nhà vừa sức, kiên trì vượt khó, chủ động và chịu trách nhiệm; khi cần vẫn học hỏi, nhờ hướng dẫn.\nÝ nghĩa: giúp con người chủ động, tự tin, có trách nhiệm, dễ thành công và được mọi người tôn trọng.'],
+['Theo em, để trở thành người có tính tự lập thì học sinh cần phải rèn luyện như thế nào?','Tự chăm sóc bản thân, làm việc nhà vừa sức.\nLập thời gian biểu, tự giác học tập, hoàn thành nhiệm vụ đúng hạn.\nGặp khó khăn thì chủ động hỏi, nhờ hướng dẫn rồi tự hoàn thành.\nKiên trì, không ỷ lại, chịu trách nhiệm về việc mình làm.'],
+['Nếu là Kiên, em sẽ nói với Mai điều gì? (Mai điểm Toán thấp, lo mẹ buồn nên định giấu mẹ.)','Em sẽ khuyên Mai không nên giấu mẹ mà hãy nói thật, vì giấu là không trung thực và có thể làm mẹ mất niềm tin.\nCùng Mai tìm nguyên nhân điểm thấp, nhờ thầy cô hướng dẫn, chăm chỉ hơn để cải thiện.\nMẹ sẽ hiểu và giúp đỡ Mai nếu Mai thành thật.'],
+['Em có suy nghĩ gì về việc làm của bạn Mai? (Mai là lớp trưởng, báo cáo tình hình chuẩn bị bài của lớp nhưng không báo cáo về Thảo, bạn thân hay thiếu bài.)','Việc làm của Mai chưa đúng: báo cáo không đầy đủ, bao che cho bạn thân là không tôn trọng sự thật, không làm tròn trách nhiệm cán bộ lớp.\nĐiều này không giúp Thảo tiến bộ và ảnh hưởng đến tập thể lớp.\nMai nên báo cáo trung thực, đồng thời nhắc nhở và giúp đỡ Thảo học tập.']]};
+var TIN={MC:[['Phát biểu nào sau đây mô tả đúng về Internet?',['Mạng máy tính chỉ kết nối các thiết bị trong một trường học.','Mạng liên kết các mạng máy tính trên khắp thế giới.','Mạng máy tính chỉ cung cấp dịch vụ truy cập trang web.','Mạng máy tính chỉ kết nối các thiết bị trong một quốc gia.'],1],
+['Đặc điểm nào sau đây không phải là đặc điểm chính của Internet?',['Có tính toàn cầu.','Có tính tương tác.','Có tính dễ tiếp cận.','Thuộc quyền sở hữu của một tổ chức duy nhất.'],3],
+['Để lắp đặt đường truyền Internet cố định tại nhà, gia đình cần đăng kí dịch vụ với đơn vị nào sau đây?',['Nhà cung cấp dịch vụ Internet (ISP).','Nhà sản xuất máy tính.','Đơn vị thiết kế website.','Nhà phát triển trình duyệt web.'],0],
+['Hoạt động nào sau đây không nhất thiết phải có kết nối Internet?',['Tham gia lớp học trực tuyến.','Gọi video trực tuyến với người thân ở xa.','Tra cứu tài liệu trên Internet.','Đọc một tệp văn bản đã lưu trên máy tính.'],3],
+['Nam ở Việt Nam truy cập được website của một trường học tại Nhật Bản. Tình huống này thể hiện rõ nhất đặc điểm nào của Internet?',['Tính toàn cầu.','Tính tương tác.','Tính dễ tiếp cận.','Tính đa dạng.'],0],
+['Phát biểu nào sau đây đúng về thiết bị truy cập Internet?',['Chỉ máy tính để bàn mới truy cập được Internet.','Điện thoại chỉ truy cập Internet bằng Wi-Fi.','Máy tính, điện thoại và máy tính bảng có thể truy cập Internet nếu được kết nối phù hợp.','Mọi thiết bị kết nối Wi-Fi đều chắc chắn truy cập được Internet.'],2],
+['Trong một buổi học trực tuyến, Lan gửi câu hỏi và nhận được phản hồi từ giáo viên. Hoạt động này thể hiện rõ nhất đặc điểm nào của Internet?',['Tính không chủ sở hữu.','Tính đa dạng.','Tính tương tác.','Tính toàn cầu.'],2],
+['Điện thoại của An đã kết nối Wi-Fi tại nhà nhưng không mở được các website; máy tính kết nối cùng mạng cũng gặp tình trạng tương tự. An nên làm gì trước tiên?',['Xoá lịch sử truy cập của trình duyệt.','Kiểm tra tình trạng kết nối Internet của mạng Wi-Fi.','Đổi ngay sang một máy tìm kiếm khác.','Khởi động lại riêng điện thoại.'],1],
+['Mạng thông tin toàn cầu (WWW) là gì?',['Hệ thống các thiết bị kết nối trong một phòng máy.','Hệ thống các trang web liên kết với nhau, được truy cập qua Internet.','Hệ thống dây cáp kết nối các mạng máy tính.','Một trình duyệt dùng để truy cập các trang web.'],1],
+['Siêu liên kết trên trang web có chức năng gì?',['Thay đổi tốc độ kết nối Internet.','Tự động lưu mọi trang web vào máy tính.','Dẫn người dùng đến trang web, vị trí hoặc tài nguyên được liên kết.','Hiển thị toàn bộ địa chỉ website đã truy cập.'],2],
+['Phần mềm nào sau đây là trình duyệt web?',['Microsoft Word.','Microsoft PowerPoint.','Microsoft Excel.','Google Chrome.'],3],
+['Địa chỉ nào sau đây là địa chỉ của một website?',['https://nhandan.vn','Bai6_TinHoc.docx','C:\\\\Documents\\\\baitap.docx','Máy tính của tôi'],0],
+['Trang web được mở ra đầu tiên khi truy cập địa chỉ chính của một website thường được gọi là gì?',['Trang thành viên.','Trang chủ.','Trang kết quả tìm kiếm.','Trang liên kết ngoài.'],1],
+['Website là gì?',['Một trình duyệt dùng để xem các trang web.','Một siêu liên kết dẫn đến tài liệu khác.','Tập hợp các trang web có liên quan, được truy cập qua một địa chỉ chung.','Một danh sách các từ khoá tìm kiếm.'],2],
+['Phát biểu nào sau đây đúng về siêu văn bản?',['Chỉ có thể chứa văn bản và không có liên kết.','Có thể tích hợp nhiều dạng dữ liệu và chứa các siêu liên kết.','Là một tập hợp các địa chỉ website không chứa nội dung.','Là một phần mềm dùng để mở trang web.'],1],
+['Giáo viên cung cấp địa chỉ website của thư viện. Để truy cập trực tiếp website này, em cần thực hiện thao tác nào?',['Nhập địa chỉ vào thanh địa chỉ của trình duyệt rồi nhấn phím Enter.','Nhập địa chỉ vào phần mềm soạn thảo rồi lưu tệp.','Nhập tên thư viện vào máy tìm kiếm rồi chọn bất kì kết quả nào.','Mở danh sách tệp trên máy tính rồi chọn một tệp bất kì.'],0],
+['Trang chủ của một website trường học có các mục: Giới thiệu, Tin tức, Thời khoá biểu và Liên hệ. Muốn xem lịch học của lớp, em nên chọn mục nào?',['Giới thiệu.','Tin tức.','Liên hệ.','Thời khoá biểu.'],3],
+['Máy tìm kiếm có công dụng gì?',['Tìm thông tin trên Internet dựa vào từ khoá do người dùng cung cấp.','Chỉ lưu trữ các trang web đã được người dùng mở.','Chỉ mở trang web khi người dùng biết chính xác địa chỉ.','Tạo các trang web mới từ nội dung người dùng nhập.'],0],
+['Địa chỉ nào sau đây là địa chỉ của một máy tìm kiếm trên Internet?',['nhandan.vn','vi.wikipedia.org','google.com','moet.gov.vn'],2],
+['Từ khoá tìm kiếm là gì?',['Địa chỉ của trang web cần truy cập.','Từ hoặc cụm từ liên quan đến thông tin cần tìm, được nhập vào ô tìm kiếm.','Tên của trình duyệt web đang được sử dụng.','Tiêu đề của kết quả đầu tiên trong danh sách tìm kiếm.'],1],
+['Sau khi mở trình duyệt web, thứ tự các bước nào sau đây là đúng khi tìm kiếm thông tin bằng máy tìm kiếm?',['Nhập từ khoá → Truy cập máy tìm kiếm → Xem kết quả → Nhấn phím Enter.','Xem kết quả → Nhập từ khoá → Truy cập máy tìm kiếm → Nhấn phím Enter.','Truy cập máy tìm kiếm → Nhấn phím Enter → Xem kết quả → Nhập từ khoá.','Truy cập máy tìm kiếm → Nhập từ khoá → Nhấn phím Enter → Xem và chọn kết quả.'],3],
+['Em muốn tìm thông tin về lễ hội Đền Hùng. Từ khoá nào sau đây phù hợp nhất?',['Đền Hùng.','Lễ hội ở Việt Nam.','Lễ hội Đền Hùng.','Du lịch Phú Thọ.'],2],
+['Để tìm các kết quả chứa đúng cụm từ “lịch sử Thăng Long” khi sử dụng Google, em nên nhập từ khoá theo cách nào?',['lịch sử','"lịch sử Thăng Long"','Thăng Long Việt Nam','lịch sử hoặc Thăng Long'],1],
+['Hai website đưa ra thông tin khác nhau về cùng một sự kiện. Em nên làm gì trước khi sử dụng thông tin cho bài học?',['Kiểm tra nguồn, đối chiếu với các nguồn tin cậy khác.','Chọn thông tin xuất hiện đầu tiên trong kết quả tìm kiếm.','Chọn thông tin có nhiều hình ảnh minh hoạ hơn.','Chọn thông tin được nhiều người chia sẻ hơn.'],0],
+['Mai muốn tìm hình ảnh cầu Long Biên xưa để minh hoạ bài giới thiệu về Hà Nội. Cách tìm nào phù hợp nhất?',['Nhập “Hà Nội”, xem kết quả đầu tiên.','Nhập “cầu Long Biên”, chỉ đọc kết quả tin tức.','Nhập “hình ảnh cây cầu”, chọn mục Video.','Nhập “ảnh cầu Long Biên xưa”, chọn mục Hình ảnh.'],3],
+['Hùng đã tìm bằng từ khoá “cây xanh” nhưng nhận được quá nhiều kết quả. Để tìm cách trồng cây xanh trong sân trường, Hùng nên làm gì?',['Giữ nguyên từ khoá và mở lần lượt mọi kết quả.','Đổi từ khoá thành “cây”.','Đổi từ khoá thành “cách trồng cây xanh trong sân trường”.','Đổi trình duyệt nhưng giữ nguyên từ khoá.'],2]],
+TF:[{t:'Nam và bố sử dụng điện thoại và máy tính để truy cập Internet qua mạng Wi-Fi tại nhà. Nam dùng máy tính để học trực tuyến.',s:[['Internet là mạng liên kết các mạng máy tính trên khắp thế giới.',1],['Internet thuộc quyền sở hữu của nhà cung cấp dịch vụ Internet của gia đình Nam.',0,'Internet không thuộc quyền sở hữu của một tổ chức duy nhất.'],['Nam có thể gửi câu hỏi và nhận phản hồi trong buổi học trực tuyến; đó là biểu hiện của tính tương tác.',1],['Nếu máy tính đã kết nối Wi-Fi nhưng mạng Wi-Fi không có kết nối Internet, Nam vẫn có thể học trực tuyến qua mạng Wi-Fi đó.',0,'Không có kết nối Internet thì không học trực tuyến được.']]},
+{t:'Minh sử dụng Google Chrome để truy cập website https://nhandan.vn. Trên trang chủ, Minh nháy chuột vào tiêu đề một bài báo để đọc nội dung.',s:[['WWW và Internet là hai khái niệm hoàn toàn giống nhau.',0,'WWW là hệ thống các trang web chạy trên Internet; Internet là mạng kết nối các mạng máy tính.'],['Google Chrome là một trình duyệt web.',1],['Tiêu đề bài báo mà Minh nháy chuột vào để mở bài báo là một siêu liên kết.',1],['Để trở về trang vừa xem, Minh bắt buộc phải đóng trình duyệt rồi mở lại website.',0,'Có thể dùng nút quay lại của trình duyệt.']]},
+{t:'Hoa sử dụng Google để tìm cách chăm sóc cây xương rồng trong nhà. Ban đầu, Hoa nhập từ khoá “cây xương rồng” và nhận được nhiều kết quả.',s:[['Google là một máy tìm kiếm.',1],['Hoa có thể bổ sung các cụm từ “cách chăm sóc” và “trong nhà” để thu hẹp phạm vi tìm kiếm.',1],['Từ khoá tìm kiếm bắt buộc phải là một câu hoàn chỉnh.',0,'Từ khoá có thể là từ hoặc cụm từ.'],['Hoa nên sử dụng ngay kết quả đầu tiên mà không cần xem xét nguồn cung cấp thông tin.',0,'Cần kiểm tra nguồn và đối chiếu thông tin.']]}],
+SA:[{t:'Internet. Điền từ hoặc cụm từ thích hợp.',s:[['Internet là mạng liên kết các mạng máy tính trên khắp ...',['thế giới']],['Đơn vị cung cấp đường truyền Internet cho gia đình có tên viết tắt là gì? (3 chữ cái)',['ISP']],['Lan gửi câu hỏi và nhận phản hồi trong buổi học trực tuyến, thể hiện tính ... của Internet.',['tương tác']]]},
+{t:'Mạng thông tin toàn cầu. Điền từ hoặc cụm từ thích hợp.',s:[['Phần mềm dùng để truy cập và xem các trang web gọi là ... web. (hai từ)',['trình duyệt']],['Trang web được mở ra đầu tiên khi truy cập địa chỉ chính của website gọi là trang ...',['chủ']],['Thành phần trên trang web dẫn người dùng đến trang hoặc tài nguyên khác gọi là siêu ... (hai từ)',['liên kết']]]},
+{t:'Tìm kiếm thông tin. Điền từ hoặc cụm từ thích hợp.',s:[['Từ hoặc cụm từ liên quan đến thông tin cần tìm, nhập vào ô tìm kiếm, gọi là ... tìm kiếm. (hai từ)',['từ khoá']],['Kể tên một máy tìm kiếm phổ biến.',['Google','Bing','Cốc Cốc','Yahoo'],'Ví dụ: Google (google.com).'],['Để tìm đúng cụm từ nguyên văn trên Google, ta đặt cụm từ trong cặp dấu gì? (hai từ)',['ngoặc kép','dấu ngoặc kép','nháy kép','dấu nháy kép']],['Khi hai website đưa thông tin khác nhau, em cần ... nguồn và đối chiếu thông tin. (một từ)',['kiểm tra','kiểm chứng']]]}],
+ES:[['Câu 1a. Internet là gì? Nêu bốn đặc điểm chính và hai lợi ích của Internet trong học tập và đời sống.','Internet là mạng liên kết các mạng máy tính trên khắp thế giới.\nĐặc điểm: có tính toàn cầu; có tính tương tác; có tính dễ tiếp cận; không thuộc quyền sở hữu của một tổ chức duy nhất.\nLợi ích: tra cứu tài liệu, học trực tuyến; liên lạc, giải trí, trao đổi thông tin nhanh chóng.'],
+['Câu 1b. Minh ở Việt Nam xem một bài giảng của giáo viên ở nước ngoài và gửi câu hỏi, sau đó nhận được phản hồi. Chỉ ra và giải thích hai đặc điểm của Internet được thể hiện.','Tính toàn cầu: Minh ở Việt Nam xem được bài giảng của giáo viên ở nước ngoài.\nTính tương tác: Minh gửi câu hỏi và nhận được phản hồi.'],
+['Câu 2a. Mạng thông tin toàn cầu (WWW) là gì? Phân biệt Internet và WWW.','WWW là hệ thống các trang web liên kết với nhau, được truy cập qua Internet.\nInternet là mạng liên kết các mạng máy tính trên toàn thế giới (hạ tầng kết nối).\nWWW là một dịch vụ chạy trên Internet (hệ thống các trang web); Internet còn có các dịch vụ khác như thư điện tử, gọi video.'],
+['Câu 2b. Nêu chức năng của trình duyệt web và kể tên hai trình duyệt web.','Chức năng: truy cập, hiển thị và duyệt các trang web.\nVí dụ: Google Chrome, Microsoft Edge (còn có Firefox, Safari, Cốc Cốc).'],
+['Câu 3a. Máy tìm kiếm là gì? Kể tên hai máy tìm kiếm.','Máy tìm kiếm là công cụ giúp tìm thông tin trên Internet dựa vào từ khoá do người dùng nhập.\nVí dụ: Google, Bing.'],
+['Câu 3b. Trình bày các bước tìm kiếm thông tin bằng máy tìm kiếm, bắt đầu từ thao tác mở trình duyệt web.','1. Mở trình duyệt web.\n2. Truy cập máy tìm kiếm (nhập địa chỉ, ví dụ google.com, vào thanh địa chỉ rồi nhấn Enter).\n3. Nhập từ khoá vào ô tìm kiếm.\n4. Nhấn phím Enter (hoặc nút tìm kiếm).\n5. Xem danh sách kết quả, chọn kết quả phù hợp và kiểm chứng nguồn thông tin.']]};
+var DBH=null,UID='local',BEST={},LBU=null,REC=0,LBS='';
+function lbStat(){return !DBH?'💾 Điểm cao nhất được lưu trên máy này (chưa kết nối bảng chung).':LBS=='err'?'⚠️ Chưa ghi được lên bảng chung (cần quyền Contributor); điểm vẫn lưu trên máy này.':LBS=='ok'?'☁️ Đã lưu lên bảng chung.':'☁️ Bảng chung đã kết nối.';}
+function extra(all){var i=-1;all.forEach(function(p,k){if(p.me)i=k;});if(i<10)return '';var p=all[i];return '<div style="text-align:center;color:var(--mut)">⋯</div><div class="lb me"><b>#'+(i+1)+'</b><span>'+p.n+'</span><i>'+p.x+' XP</i></div>';}
+function lsGet(){try{return JSON.parse(localStorage.getItem('hd_best')||'{}');}catch(e){return {};}}
+function lsSave(s,x){try{var o=lsGet();if(!(o[s]>=x)){o[s]=x;localStorage.setItem('hd_best',JSON.stringify(o));}}catch(e){}}
+function refreshLb(){var e=document.getElementById('lb');if(e)e.innerHTML=board(SID);var s=document.getElementById('lbs');if(s)s.textContent=lbStat();}
+function ldBest(sid){if(LBU){try{LBU();}catch(e){}LBU=null;}
+ var lx=lsGet()[sid]||0;BEST[sid]=lx?[{id:UID,n:NAME,x:lx}]:[];
+ if(!DBH)return;
+ try{LBU=DBH.collection('b_'+sid).onSnapshot(function(s){var L=[],mine=0;
+  s.docs.forEach(function(d){var v=d.data();L.push({id:d.id,n:v.n||'?',x:v.x||0});if(d.id==UID)mine=v.x||0;});
+  var cur=lsGet()[sid]||0;
+  if(cur>mine){L=L.filter(function(e){return e.id!=UID;});L.push({id:UID,n:NAME,x:cur});DBH.doc('b_'+sid+'/'+UID).set({n:NAME,x:cur,t:Date.now()}).catch(function(){});}
+  BEST[sid]=L;if(SID==sid)refreshLb();},function(){});}catch(e){}}
+function saveBest(x){if(!SID||!(x>0))return;var sid=SID,b=BEST[sid]||(BEST[sid]=[]),me=b.filter(function(e){return e.id==UID;})[0];
+ if(me&&me.x>=x)return;
+ if(G)G.rec=1;lsSave(sid,x);
+ if(me){me.x=x;me.n=NAME;}else b.push({id:UID,n:NAME,x:x});
+ if(DBH)DBH.doc('b_'+sid+'/'+UID).set({n:NAME,x:x,t:Date.now()}).then(function(){LBS='ok';refreshLb();}).catch(function(){LBS='err';refreshLb();});
+ refreshLb();}
+async function initDb(){try{if(!window.claude||!claude.use)return;var u=await claude.use('user'),i=u?await u.id():null;if(!i)return;UID=i;DBH=await claude.use('db');}catch(e){}
+ if(SID)ldBest(SID);}
+var SEC=null;
+function rg(a,b){var r=[];for(;a<=b;a++)r.push(a);return r;}
+function mb2(c,i,t){return mb(c,i,t);}
+function gmE(){var h='<div class="card"><div class="row"><span class="chip">⭐ '+XP+' XP</span><span class="chip">❌ '+WR.length+' câu sai</span></div><div class="note">Mỗi lần chơi, câu hỏi và đáp án đều được xáo trộn ngẫu nhiên. Các phần giữ nguyên như trong đề.</div></div><div class="sec">⚡ ĐUA TỐC ĐỘ</div>'+mb('o','rc','⚡ Đua tốc độ · '+nR()+' câu · 15 giây/câu · 3 mạng')+(WR.length?mb('r','wr','🔁 Ôn câu đã sai ('+WR.length+')'):''),last='';
+ SEC.forEach(function(s,i){if(s.h!=last){last=s.h;h+='<div class="sec'+(s.k=='es'?' p':'')+'">'+s.h+'</div>';}h+=mb(s.c||'','S'+i,s.e+' '+s.n+' · '+s.ids.length+' câu');});
+ gx(h);}
+function stS(i){var s=SEC[i];G={k:s.k,m:'S'+i,q:sh(s.ids),n:s.ids.length,i:0,ok:0,g:0};nq();}
+var PR='Choose the word whose underlined part is pronounced differently from the other three.',ST='Choose the word whose primary stress is placed differently from the other three.';
+var PA1='A HOUSE NEAR THE SEA\nI live in a house near the sea. It is (53) ________ old house, about 100 years old, and it’s very small. There are two bedrooms upstairs but no bathroom. The bathroom is downstairs next to the kitchen and there (54) ________ a living room with a lovely old fireplace. There is a garden near the house. The garden (55) ________ down to the beach, and in spring and summer there are flowers everywhere. I like being alone (56) ________ my dog, Rack, but we have a lot of visitors. My city friends often stay with me. I love my house for (57) ________: the garden, the flowers in summer, but the best thing is the view from my bedroom window.';
+var PA2='FAMILY TRIPS\nMy family loves travelling and we often go to (58) ________ in Viet Nam. In spring, we usually travel to the northwest of the country. In places (59) ________ as Moc Chau or Bac Ha, we can enjoy beautiful apricot and peach blossoms together with the cold fresh air. (60) ________ summer, we go to the south to visit amazing beaches in Nha Trang or Quy Nhon. We (61) ________ water sports, go swimming, have seafood and visit special places. In autumn, my family (62) ________ camping in Ba Vi National Park. We collect cones and climb the mountain. We love travelling in our country.';
+var PA3='TRANG AN\nTrang An in Ninh Binh is a charming and fantastic site in Viet Nam. The whole picture of Trang An has limestone mountains, forests and golden rice fields. The valleys here are amazingly beautiful like colourful carpets. There are rivers running along these valleys, reflecting the blue sky above. Making boat trips is a perfect way to fully enjoy the scenery here. There are also many wonderful natural caves that visitors can explore on foot. Many travellers call Trang An “Ha Long Bay on the land”. Visitors can take photos of the mountains and rice fields. A bottle of water is useful for the trip. Visitors must keep the rivers and caves clean and take their rubbish home.';
+var PA4='NAM’S EMAIL\nDear Phong,\nI’m sorry I couldn’t write to you earlier because I was very busy. Now, we’re staying in a small hotel near a shopping area in District 10. Near my hotel, there’s a cinema, a post office, a supermarket and some cafés. There are some big shops at the end of the street. It’s also very noisy here because there’s always a lot of traffic, day and night.\nIn my home town, I live in a quieter street. There are some small shops, a school and a post office in my neighbourhood but there isn’t a park or a cinema. The streets are narrower but they are cleaner and there isn’t so much traffic. The air is much fresher, too.\nLove,\nNam';
+var PB1='(73) ________. (74) ________. That is why I love spending time with her.',PB2='It is easy to get to Quynh Café. (75) ________. (76) ________.',PB3='(77) ________. (78) ________. That is why we enjoy our reading corner.';
+var TA={MC:[
+[PR,['lamp<u>s</u>','desk<u>s</u>','subject<u>s</u>','leg<u>s</u>'],3],
+[PR,['room<u>s</u>','bed<u>s</u>','shop<u>s</u>','pen<u>s</u>'],2],
+[PR,['<u>u</u>mbrella','r<u>u</u>ler','st<u>u</u>dy','l<u>u</u>nch'],1],
+[PR,['b<u>ea</u>ch','t<u>ea</u>ch','br<u>ea</u>d','p<u>ea</u>ceful'],2],
+[PR,['<u>a</u>rt','g<u>a</u>rden','w<u>a</u>rm','p<u>a</u>rk'],2],
+[PR,['<u>d</u>own','au<u>d</u>io','<u>d</u>ishes','We<u>d</u>nesday'],3],
+[PR,['<u>p</u>en','cu<u>p</u>board','<u>p</u>ark','<u>p</u>encil'],1],
+[PR,['<u>i</u>t','h<u>i</u>ll','<u>i</u>n','pol<u>i</u>ce'],3],
+[PR,['<u>b</u>each','<u>b</u>ed','clim<u>b</u>','<u>b</u>oat'],2],
+[PR,['<u>t</u>ent','lis<u>t</u>en','<u>t</u>ravel','<u>t</u>ourist'],1],
+[ST,['cupboard','workshop','dislike','playground'],2],
+[ST,['expensive','computer','cathedral','hospital'],3],
+[ST,['correct','clever','patient','careful'],0],
+[ST,['mountain','island','prepare','active'],2],
+[ST,['historic','convenient','beautiful','exciting'],2],
+[ST,['museum','confident','cathedral','apartment'],1],
+[ST,['fantastic','natural','exciting','important'],1],
+[ST,['picnic','river','forest','arrive'],3],
+[ST,['expensive','beautiful','popular','wonderful'],0],
+[ST,['holiday','attraction','cinema','capital'],1],
+['Duong ________ piano lessons every Saturday.',['plays','has','studies','goes'],1],
+['She ________ any pens, so I lend her one.',['doesn’t have','don’t have','doesn’t has','not have'],0],
+['Her class is going to have a ________ lesson on a farm to learn about plants and animals.',['Music','Science','English','Maths'],1],
+['The ________ toys are scattered all over the floor.',['children','children’s','childrens’','childrens’s'],1],
+['________ they ________ books in the library now? – Yes, they are.',['Do / read','Is / reading','Are / reading','Are / read'],2],
+['Laura is very ________. She is always entertaining us with jokes and stories.',['confident','caring','funny','shy'],2],
+['My brother gets to school before the first bell every day. He is ________ late for school.',['always','never','often','usually'],1],
+['There are only ________ buildings in this village, so there is plenty of open space.',['a little','a few','much','any'],1],
+['Is her school ________ the park?',['in front of','between','in front to','next'],0],
+['Are there ________ computers in the school library?',['much','any','a little','a'],1],
+['________ milk does your sister drink?',['How many','How long','How much','How old'],2],
+['There is ________ oil in the bottle. We should buy some more.',['a little','few','a lot of','a few'],0],
+['Visitors must take their rubbish home to help ________ the natural wonder.',['pollute','protect','destroy','damage'],1],
+['When you go camping in the mountains, you ________ follow your leader’s advice and ________ go alone in the forest.',['must / mustn’t','must / should','mustn’t / shouldn’t','mustn’t / should'],0],
+['Long Bien Bridge is very old. It is an important part of Ha Noi’s ________.',['scenery','furniture','heritage','appearance'],2],
+['Let’s have a break. Would you like ________ coffee?',['many','a few','some','several'],2],
+['K’nia lives in a traditional house built on posts in Tay Nguyen. It is a ________.',['townhouse','flat','villa','stilt house'],3],
+['How about ________ basketball this Saturday?',['played','play','to play','playing'],3],
+['Peter’s exam results are ________ Nick’s exam results.',['bad than','worse than','more bad than','worst than'],1],
+['Nam usually ________ football after school. Look! He ________ football now.',['plays / is playing','is playing / plays','play / is playing','plays / plays'],0],
+['“Can we meet at the school gate at half past seven?” – “________”',['It’s a big school.','I go by bus.','Sure. See you then.','It’s next to the park.'],2],
+['Trang An is a popular tourist ________ in Ninh Binh.',['attention','beauty','attraction','activity'],2],
+['When you go out in this weather, you must use ________ to protect your skin from the sun.',['a sleeping bag','sun cream','a compass','a plaster'],1],
+['There is a ________ in the living room. We sit on it to watch TV.',['sofa','sink','cooker','wardrobe'],0],
+['My sister wears a scarf around her ________ in winter.',['knee','neck','arm','foot'],1],
+['This street has more shops and bus stops. It is ________ for shopping than the old street.',['convenient','most convenient','more convenient','more conveniently'],2],
+['A ________ is a very dry place with very little rain.',['waterfall','forest','river','desert'],3],
+['What does Michael offer to do?',['Ask Jane to buy fish and chips.','Buy fish and chips for dinner.','Eat dinner on the way home.','Cook dinner at home.'],1,'📱 Message from Michael (16:20)\nHi Jane,\nI’ll be home late tonight. Can you cook? Or I can get something on the way home. Fish and chips?\nMichael'],
+['What does the notice mean?',['Barton College is looking for a gym.','Only experienced players can join.','The team needs more players for Friday.','The match is at 3 p.m. today.'],2,'🏀 PLAYERS WANTED\nFor Friday’s basketball match against Barton College. Can YOU help the team?\nCome to the gym at 3 p.m. today, whatever your level.'],
+['What should Josh do?',['Phone the concert hall to buy tickets.','Tell Mum the concert is cancelled.','Tell Anna if he can attend the concert.','Go to the concert on the 5th.'],2,'To: Josh\nFrom: Mum\nAnna phoned. She forgot to tell you – the concert is the 6th, not the 5th. Let her know if you can go.'],
+['What does the sign mean?',['All customers can enter.','Nobody can enter.','Some people can enter.','Only customers can enter.'],2,'⛔ DO NOT ENTER!\nStaff and business visitors only. No customers past this sign.'],
+['What does the notice mean?',['You can still buy tickets for Sunday.','Sunday’s performance is free.','The concert starts on Sunday morning.','All Sunday tickets are sold.'],3,'🎷 Riverside Arts Centre\nJazz on a Summer Evening – Sunday, 12 July\nNo tickets left for Sunday’s performance.'],
+['Blank (53): choose the best answer.',['one','an','the','a'],3,PA1],
+['Blank (54): choose the best answer.',['is','aren’t','are','be'],0,PA1],
+['Blank (55): choose the best answer.',['goes','in goes','go','going'],0,PA1],
+['Blank (56): choose the best answer.',['of','with','for','out'],1,PA1],
+['Blank (57): choose the best answer.',['a lot reasons','many of reasons','lots of reasons','much reasons'],2,PA1],
+['Blank (58): choose the best answer.',['many beautiful places','many places beautiful','little beautiful places','any beautiful places'],0,PA2],
+['Blank (59): choose the best answer.',['such','so','like','that'],0,PA2],
+['Blank (60): choose the best answer.',['On','In','For','At'],1,PA2],
+['Blank (61): choose the best answer.',['do','have','win','give'],0,PA2],
+['Blank (62): choose the best answer.',['plays','goes','makes','does'],1,PA2],
+['What is the passage mainly about?',['The natural beauty of Trang An.','The history of Ha Long Bay.','Life in a big city.','Travel by bus in Viet Nam.'],0,PA3],
+['What can visitors see in Trang An?',['Snowy mountains and deserts.','Limestone mountains and rice fields.','Modern buildings and shops.','Large stadiums and cinemas.'],1,PA3],
+['Which statement is NOT true according to the passage?',['There are rivers in the valleys.','Visitors can take boat trips.','There are no natural caves.','Trang An is in Ninh Binh.'],2,PA3],
+['The word “here” in “enjoy the scenery here” refers to ________.',['Ha Long Bay','the blue sky','Viet Nam’s cities','Trang An'],3,PA3],
+['What can visitors do to enjoy both the scenery and the caves?',['Take a boat trip and explore on foot.','Stay on the boat all day.','Visit only the rice fields.','Travel only by car.'],0,PA3],
+['Where is Nam staying now?',['At his own house.','At a cinema.','At a small hotel in District 10.','At a school.'],2,PA4],
+['Why is the area around the hotel noisy?',['The hotel is too small.','The air is fresh.','There is a lot of traffic.','There are many parks.'],2,PA4],
+['What is true about Nam’s home town?',['The streets are wider.','The streets are cleaner.','There is a cinema.','There is more traffic.'],1,PA4],
+['Which place is NOT in his home neighbourhood?',['Some shops.','A school.','A park.','A post office.'],2,PA4],
+['Where is it easier for Nam to go to see a film?',['In his home neighbourhood.','At his school.','In the area near his hotel.','At the post office.'],2,PA4],
+['Question 73. Choose the TOPIC SENTENCE that can BEGIN the text most appropriately.',['My grandma is my best friend.','My school has a big library.','My brother is learning Maths.','Our garden has many trees.'],0,PB1],
+['Question 74. Put the sentences (a–c) in the correct order.\na. For example, she helps me when I have problems.\nb. She is very kind to me.\nc. After she helps me, we often talk and laugh together.',['a – b – c','b – a – c','c – a – b','b – c – a'],1,PB1],
+['Question 75. Put the sentences (a–c) in the correct order.\na. Then turn right at the traffic lights.\nb. First, take bus number 8 and get off at the park.\nc. Finally, go straight for 500 metres.',['a – b – c','b – c – a','b – a – c','c – b – a'],2,PB2],
+['Question 76. Choose the CONCLUDING SENTENCE that can END the text most appropriately.',['I never go to school by bus.','The café is on your left.','The park has many flowers.','My school is very big.'],1,PB2],
+['Question 77. Choose the TOPIC SENTENCE that can BEGIN the text most appropriately.',['Our school has a large playground.','My favourite subject is Maths.','We have lunch in the school canteen.','My classroom has a reading corner.'],3,PB3],
+['Question 78. Put the sentences (a–c) in the correct order.\na. At break time, we choose books from it and read together.\nb. There is a small bookshelf next to the window.\nc. It holds books and comics for us to read.',['a – c – b','c – b – a','b – c – a','a – b – c'],2,PB3]],
+TF:[],SA:[],
+ES:[['Q79. How about going swimming in the river?\n=> Let’s ...','Let’s go swimming in the river.'],
+['Q80. Mai has a notebook and it’s on the table.\n=> Mai’s notebook ...','Mai’s notebook is on the table.'],
+['Q81. She has a round face.\n=> Her face ...','Her face is round.'],
+['Q82. A city is noisier than a village.\n=> A village ...','A village is quieter than a city.'],
+['Q83. There’s a post office on one side of my house and a café on the other.\n=> My house ...','My house is between a post office and a café.'],
+['Q84. My two sisters share this room.\n=> This is ...','This is my two sisters’ room.'],
+['Q85. It is necessary for us to be present at the class discussion on Saturday.\n=> We ...','We must be present at the class discussion on Saturday.'],
+['Q86. There is no water in the bottle.\n=> There isn’t ...','There isn’t any water in the bottle.'],
+['Q87. How many times a week do you go to your painting club?\n=> How often ...?','How often do you go to your painting club?'],
+['Q88. Huong and Duyen have no English lessons on Tuesdays.\n=> Huong and Duyen don’t ...','Huong and Duyen don’t have any English lessons on Tuesdays.'],
+['Q89. Is there a computer in your room?\n=> Do you ...?','Do you have a computer in your room?'],
+['Q90. You are not allowed to run in the school corridor.\n=> You mustn’t ...','You mustn’t run in the school corridor.'],
+['Topic 1: Write about a member of your family (50–60 words).\nInclude: who the person is and what he/she looks like; two personality adjectives; what you often do together; why he/she is special to you.','Mẫu tham khảo:\nMy grandma is the special person in my family. She is short and has grey hair and a kind smile. She is caring and patient. We often cook dinner and watch TV together. I love her because she always listens to me and helps me when I have problems.'],
+['Topic 2: Write about your neighbourhood (50–60 words).\nInclude: where it is; what you can see there; what the streets, houses and shops are like; why you like/dislike living there.','Mẫu tham khảo:\nMy neighbourhood is in the centre of Ha Noi. There are many houses, shops and a small park. The streets are narrow but clean, and the shops are convenient. It is noisier than my grandparents’ village, but I like living here because my friends live near me.'],
+['Topic 3: Write about a natural wonder (50–60 words).\nInclude: name and location; how to get there; special features; things visitors can do there.','Mẫu tham khảo:\nTrang An is a natural wonder in Ninh Binh, in the north of Viet Nam. You can get there by bus or car. It has limestone mountains, rivers and caves. Visitors can take boat trips and explore the caves, but they mustn’t leave rubbish. It is beautiful and peaceful.'],
+['Speaking Topic 1 – My school day (45–60 seconds).\nTalk about: what time you go to school; what subjects you study; what you do at break time; your favourite part of the day and why.','Mẫu tham khảo:\nToday I’m going to talk about my school day. First, I go to school at 6.45 a.m. I study Maths, English and Science. At break time, I usually play with my classmates. My favourite part is English class because it is fun. In short, I enjoy my school day. Thank you for listening.'],
+['Speaking Topic 2 – My dream house.\nTalk about: the type and place of the house; the rooms; the furniture or other things; why you would like to live there.','Mẫu tham khảo:\nToday I’m going to talk about my dream house. I’d like to live in a villa near the sea. There is a big kitchen, a living room and a garden. I’d like a soft sofa and a large TV. I like it because it is quiet and peaceful. That’s all. Thank you for listening.'],
+['Speaking Topic 3 – My family.\nTalk about: who the person is; what he/she looks like and is like; what you do together; why he/she is special.','Mẫu tham khảo:\nToday I’m going to talk about my mother. She is tall and has long black hair. She is caring and friendly. We often cook and talk together. She is special to me because she always helps me. In short, I love her very much. Thank you for listening.'],
+['Speaking Topic 4 – My neighbourhood.\nTalk about: where it is; what you can see; what the streets, houses and shops are like; why you like/dislike living there.','Mẫu tham khảo:\nToday I’m going to talk about my neighbourhood. It is in a big city. There are shops, a supermarket and a park. The streets are busy but convenient. I like it because I can walk to school. That’s all. Thank you for listening.'],
+['Speaking Topic 5 – Natural wonders.\nTalk about: the name and place; how to get there; what is special; what visitors can do.','Mẫu tham khảo:\nToday I’m going to talk about Ha Long Bay. It is in Quang Ninh. You can get there by bus. It has many islands and caves. Visitors can take boat trips and swim, but they must keep the bay clean. In short, it is amazing. Thank you for listening.']],
+SEC:[{h:'I. PHONETICS',n:'Pronunciation',e:'🔊',k:'mc',ids:rg(0,9)},
+{h:'I. PHONETICS',n:'Word stress',e:'🎯',k:'mc',c:'g',ids:rg(10,19)},
+{h:'II. VOCABULARY AND GRAMMAR',n:'Vocabulary and Grammar',e:'📘',k:'mc',ids:rg(20,46)},
+{h:'III. SIGNS – NOTICES – MESSAGES',n:'Signs, notices, messages',e:'🪧',k:'mc',c:'g',ids:rg(47,51)},
+{h:'IV. READING',n:'Cloze: A house near the sea',e:'🏡',k:'mc',ids:rg(52,56)},
+{h:'IV. READING',n:'Cloze: Family trips',e:'🧳',k:'mc',ids:rg(57,61)},
+{h:'IV. READING',n:'Trang An',e:'⛰️',k:'mc',ids:rg(62,66)},
+{h:'IV. READING',n:'Nam’s email',e:'✉️',k:'mc',ids:rg(67,71)},
+{h:'V. PARAGRAPH ARRANGEMENT',n:'Paragraph arrangement',e:'🧩',k:'mc',c:'y',ids:rg(72,77)},
+{h:'VI. WRITING',n:'Sentence transformation',e:'✏️',k:'es',c:'p',ids:rg(0,11)},
+{h:'VI. WRITING',n:'Paragraph writing',e:'📝',k:'es',c:'p',ids:rg(12,14)},
+{h:'VII. SPEAKING',n:'Speaking talks',e:'🎤',k:'es',c:'p',ids:rg(15,19)}]};
+var DB={khtn:{MC:MC,TF:TF,SA:SA,ES:ES},congnghe:CN,diali:DL,lichsu:LS,gdcd:GD,tinhoc:TIN,tienganh:TA};
+var ACT={menu:gm,st:st,pick:pick,tg:tg,chk:chk,flip:flip,nx:nx,yes:function(){G.ok++;G.g+=15;add(15);nx();},no:nx,again:function(){st(G.m);},rp:function(i){rAns(+i);},rs:function(){var e=document.getElementById('rin');if(e&&e.value.trim())rAns(e.value.trim().replace(',','.'));}};
+document.getElementById('app').onkeydown=function(e){if(e.key=='Enter'&&G&&G.k=='rc')ACT.rs();};
+document.getElementById('app').onclick=function(e){var b=e.target.closest('[data-a]');if(b&&ACT[b.dataset.a])ACT[b.dataset.a](b.dataset.i);};
+window.addEventListener('hashchange',render);
+render();
+initDb();
+</script>
+</body>
+</html>
