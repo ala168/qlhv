@@ -134,7 +134,7 @@ dialog::backdrop{background:#0008}
 <div id="tT"></div>
 <div id="tL" hidden>
   <div class="card hero"><div class="sub">Tổng dư nợ gốc</div><div class="big" id="lP"></div>
-    <div class="grid" style="margin-top:12px;grid-template-columns:repeat(3,1fr);gap:8px"><div><div class="sub">Lãi mỗi ngày</div><div class="v" id="lD"></div></div><div><div class="sub">Lãi phải trả mỗi tháng (30 ngày)</div><div class="v" id="lM"></div></div><div><div class="sub">Lãi cộng dồn tạm tính</div><div class="v" id="lA"></div></div></div></div>
+    <div class="grid" style="margin-top:12px;grid-template-columns:repeat(3,1fr);gap:8px"><div><div class="sub">Lãi mỗi ngày</div><div class="v" id="lD"></div></div><div><div class="sub">Lãi phải trả mỗi tháng (30 ngày)</div><div class="v" id="lM"></div></div><div><div class="sub">Thấu chi còn lại / tổng hạn mức</div><div class="v" id="lA"></div></div></div></div>
   <h2>Lịch thanh toán sắp tới</h2><div class="card" id="sched"></div>
   <h2>Các khoản vay</h2><div id="lList"></div>
   <details class="calc"><summary>Tính lãi theo ngày</summary>
@@ -226,10 +226,10 @@ const daily=l=>l.principal*l.rate/100/365;
 
 function rL(){
   loans.sort((a,b)=>(a.due||"9999").localeCompare(b.due||"9999"));
-  let tP=0,tD=0,tA=0;const pays=[];
-  loans.forEach(l=>{const d=daily(l);tP+=l.principal;tD+=d;tA+=l.accrued;
+  let tP=0,tD=0,tA=0,tLim=0;const pays=[];
+  loans.forEach(l=>{const d=daily(l);tP+=l.principal;tD+=d;if(l.type==="od"){tA+=Math.max(0,l.limit-l.principal);tLim+=l.limit}
     if(l.nextInt)pays.push({date:l.nextInt,l,amt:l.accrued+d*Math.max(0,days(today,l.nextInt))})});
-  $("lP").textContent=fm(tP);$("lD").textContent=fm(tD);$("lA").textContent=fm(tA);$("lM").textContent=fm(tD*30);
+  $("lP").textContent=fm(tP);$("lD").textContent=fm(tD);$("lA").textContent=ty(tA)+" / "+ty(tLim);$("lM").textContent=fm(tD*30);
   pays.sort((a,b)=>a.date.localeCompare(b.date));const g={};pays.forEach(p=>(g[p.date]=g[p.date]||[]).push(p));
   $("sched").innerHTML=Object.keys(g).map(dt=>`<div class="pay"><div class="hd"><b>${dmy(dt)} <span class="sub">${rem(dt)}</span></b><b>${fm(g[dt].reduce((s,p)=>s+p.amt,0))}</b></div>`+g[dt].map(p=>`<div class="sub" style="display:flex;justify-content:space-between"><span>Lãi · ${esc(p.l.name)}</span><span>${fm(p.amt)}</span></div>`).join("")+`</div>`).join("")||'<span class="sub">Chưa có lịch.</span>';
   $("lList").innerHTML=loans.map(l=>{
@@ -269,6 +269,7 @@ function rS(){
     <div class="dt ${open?"on":""}">${row("Mã chứng khoán",esc(s.code))}${row("Giá hiện tại",s.price.toFixed(2)+" (nghìn đồng)")}${row("Thay đổi trong ngày",`<span style="color:${cl(s.chg)}">${pc(s.chg)}</span>`)}${row("Khối lượng",s.qty.toLocaleString("vi-VN")+" CP")}${row("Giá vốn",cps.toFixed(2)+" (nghìn đồng)")}${row("Tổng vốn",fm(s.costTotal))}${row("Giá trị thị trường",fm(mv))}${row("Lãi/Lỗ",`<span style="color:${cl(pl)}">${sg(pl)} (${pc(pp)})</span>`)}${acts("S",s.id)}</div></div>`}).join("")||'<div class="card sub">Chưa có mã nào.</div>';
 }
 function rT(){
+  const fm=ty,nm=ty; // tab Tổng hợp: hiển thị số dạng triệu/tỷ
   const S=(a,f)=>a.reduce((t,x)=>t+f(x),0);
   const my=deps.filter(d=>(d.owner||"").trim().toLowerCase()==="my");
   const dep=S(my,d=>d.principal),depI=S(my,d=>d.accrued),depD=S(my,d=>d.principal*d.rate/100/365);
@@ -370,7 +371,7 @@ render();
 - Thẻ tổng: "Giá trị thị trường · N mã" + số tiền; hàng 3 cột Tổng giá trị vốn | Lãi/Lỗ (VNĐ) | Lãi/Lỗ (%). Thẻ mã: dải đầu xanh đậm (mã + % hôm nay + số CP, dòng "Giá hiện tại · Giá vốn"), hàng 3 cột Giá trị thị trường | Lãi/Lỗ (%) | Lãi/Lỗ (VNĐ) (lỗ màu đỏ, lãi màu xanh), bấm để xem chi tiết và Sửa/Xóa. Sắp theo giá trị thị trường giảm dần.
 
 ## 12. Tab Tổng hợp (tab đầu tiên, mở mặc định)
-- Lấy số liệu từ 3 tab còn lại, tự cập nhật khi dữ liệu đổi (kể cả từ Firebase). Nút "+ Thêm" bị ẩn ở tab này.
+- Mọi số tiền ở tab này hiển thị dạng triệu/tỷ (hàm `ty`). Lấy số liệu từ 3 tab còn lại, tự cập nhật khi dữ liệu đổi (kể cả từ Firebase). Nút "+ Thêm" bị ẩn ở tab này.
 - Công thức: **Còn nợ = Tiền vay (dư nợ gốc) − (Tiền gửi của My (tổng gốc, chỉ các sổ có chủ sở hữu "My") + Chứng khoán (giá trị thị trường))**. Nếu âm thì hiện "Dư ròng (tài sản vượt nợ)". Chưa cộng lãi vào công thức.
 - Thẻ đầu: số còn nợ ròng (số lớn), thanh "Tài sản bù được X% dư nợ vay", hàng 3 cột Tiền gửi | Chứng khoán | Tiền vay.
 - Dưới là 3 thẻ Tiền vay / Tiền gửi / Chứng khoán với tổng và vài chỉ số (lãi cộng dồn, lãi mỗi ngày, lãi 30 ngày/tháng, lãi/lỗ) và nút "Xem chi tiết" chuyển sang tab tương ứng.
