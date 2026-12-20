@@ -41,14 +41,16 @@ dialog::backdrop{background:#0008}
 .chips{margin-top:10px}details.calc{margin-top:22px}details.calc>summary{font-size:16px;font-weight:700;cursor:pointer;padding:6px 0;margin-bottom:10px;list-style:none}details.calc>summary::-webkit-details-marker{display:none}details.calc>summary::before{content:"▸ ";display:inline-block;width:1em}details.calc[open]>summary::before{content:"▾ "}
 .hb{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px}.hb>div{padding:0 6px;border-left:1px solid color-mix(in srgb,var(--on) 35%,transparent);min-width:0}.hb>div:first-child{padding-left:0;border-left:0}.hb>div:last-child{padding-right:0}.hb .sub{font-size:11px}.hb .v{font-size:12.5px;line-height:1.35}.chips button{padding:4px 10px;font-size:13px;border-radius:99px;margin:0 6px 6px 0}
 :root{--lo:#c62828;--gn:#2e7d32}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lo:#ff8a80;--gn:#7bdc9a}}:root[data-theme="dark"]{--lo:#ff8a80;--gn:#7bdc9a}
+.tabs{gap:6px}.tabs button{padding:10px 2px;font-size:13.5px}
 </style>
 </head>
 <body>
 <main>
 <div class="hd"><div><h1>myacc</h1><div class="sub" id="today"></div></div><div style="display:flex;gap:6px;align-items:center"><span class="sub" id="fbs"></span><button id="lo" hidden>Thoát</button><button class="p" id="add">+ Thêm</button></div></div>
-<div class="tabs"><button id="bL" data-t="L">Tiền vay</button><button id="bD" data-t="D">Tiền gửi</button><button id="bS" data-t="S">Chứng khoán</button></div>
+<div class="tabs"><button id="bT" data-t="T">Tổng hợp</button><button id="bL" data-t="L">Tiền vay</button><button id="bD" data-t="D">Tiền gửi</button><button id="bS" data-t="S">Chứng khoán</button></div>
 
-<div id="tL">
+<div id="tT"></div>
+<div id="tL" hidden>
   <div class="card hero"><div class="sub">Tổng dư nợ gốc</div><div class="big" id="lP"></div>
     <div class="grid" style="margin-top:12px;grid-template-columns:repeat(3,1fr);gap:8px"><div><div class="sub">Lãi mỗi ngày</div><div class="v" id="lD"></div></div><div><div class="sub">Lãi phải trả mỗi tháng (30 ngày)</div><div class="v" id="lM"></div></div><div><div class="sub">Lãi cộng dồn tạm tính</div><div class="v" id="lA"></div></div></div></div>
   <h2>Lịch thanh toán sắp tới</h2><div class="card" id="sched"></div>
@@ -127,7 +129,7 @@ const SS=[{id:"1",code:"CTG",price:29.5,chg:-0.34,qty:8000,costTotal:284975000},
 const SF=[["code","Mã CK","t"],["price","Giá hiện tại (nghìn đồng)","r"],["chg","Thay đổi trong ngày (%)","r"],["qty","Khối lượng (CP)","m"],["costTotal","Tổng vốn (VND)","m"]];
 function ld(k,s){try{const v=JSON.parse(localStorage.getItem(k)||"null");if(Array.isArray(v))return v}catch(e){}return s.map(x=>({...x}))}
 function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(fbRoot)fbRoot.child(k===LK?"loans":k===DK?"deps":"stocks").set(v).then(()=>{__ls=Date.now();st("☁ Đã lưu lúc "+new Date().toLocaleTimeString("vi-VN"))},e=>st("☁ Lỗi lưu: "+e.code))}
-let __ls=0,fbRoot=null,loans=ld(LK,LS),deps=ld(DK,DS),stocks=ld(STK,SS),tab="L",q="",ow="",delArm=null,editing=null;
+let __ls=0,fbRoot=null,loans=ld(LK,LS),deps=ld(DK,DS),stocks=ld(STK,SS),tab="T",q="",ow="",delArm=null,editing=null;
 const openL=new Set(),openD=new Set(),openS=new Set();
 const PAY={end:"Cuối kỳ",month:"Hàng tháng"},REN={none:"Không quay vòng",all:"Tự động quay vòng gốc và lãi",principal:"Tự động quay vòng gốc"};
 const LF=[["name","Tên gợi nhớ","t"],["acct","Số tài khoản","t"],["type","Loại","s",{od:"Thấu chi",term:"Vay trả góp"}],["rate","Lãi suất (%/năm)","r"],["principal","Dư nợ gốc","m"],["limit","Hạn mức / vay ban đầu","m"],["accrued","Lãi cộng dồn tạm tính","m"],["open","Ngày mở","d"],["due","Ngày đáo hạn","d"],["nextInt","Ngày trả lãi tiếp theo","d"],["branch","Chi nhánh","t"]];
@@ -184,7 +186,25 @@ function rS(){
     <div class="bi s">${col("Giá trị thị trường",nm(mv))}${col("Lãi/Lỗ (%)",`<span style="color:${cl(pl)}">${pc(pp)}</span>`)}${col("Lãi/Lỗ (VNĐ)",`<span style="color:${cl(pl)}">${sg(pl).replace(" ₫","")}</span>`)}</div>
     <div class="dt ${open?"on":""}">${row("Mã chứng khoán",esc(s.code))}${row("Giá hiện tại",s.price.toFixed(2)+" (nghìn đồng)")}${row("Thay đổi trong ngày",`<span style="color:${cl(s.chg)}">${pc(s.chg)}</span>`)}${row("Khối lượng",s.qty.toLocaleString("vi-VN")+" CP")}${row("Giá vốn",cps.toFixed(2)+" (nghìn đồng)")}${row("Tổng vốn",fm(s.costTotal))}${row("Giá trị thị trường",fm(mv))}${row("Lãi/Lỗ",`<span style="color:${cl(pl)}">${sg(pl)} (${pc(pp)})</span>`)}${acts("S",s.id)}</div></div>`}).join("")||'<div class="card sub">Chưa có mã nào.</div>';
 }
-function render(){$("tL").hidden=tab!=="L";$("tD").hidden=tab!=="D";$("tS").hidden=tab!=="S";$("bL").className=tab==="L"?"p":"";$("bD").className=tab==="D"?"p":"";$("bS").className=tab==="S"?"p":"";tab==="L"?rL():tab==="D"?(rD(),sOpts()):rS()}
+function rT(){
+  const S=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+  const my=deps.filter(d=>(d.owner||"").trim().toLowerCase()==="my");
+  const dep=S(my,d=>d.principal),depI=S(my,d=>d.accrued),depD=S(my,d=>d.principal*d.rate/100/365);
+  const stk=S(stocks,s=>s.price*1000*s.qty),stkC=S(stocks,s=>s.costTotal);
+  const ln=S(loans,l=>l.principal),lnI=S(loans,l=>l.accrued),lnD=S(loans,daily);
+  const as=dep+stk,net=ln-as,cov=ln?Math.min(100,as/ln*100):100,pl=stk-stkC;
+  const lo=n=>n<0?"var(--lo)":n>0?"var(--gn)":"inherit";
+  const sec=(t,tabk,total,rows)=>`<div class="card"><div class="hd"><b>${t}</b><b>${fm(total)}</b></div><div style="margin-top:6px">${rows.map(r=>row(r[0],r[1])).join("")}</div><div class="acts"><button data-t="${tabk}">Xem chi tiết</button></div></div>`;
+  $("tT").innerHTML=`<div class="card hero"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="sub">${net>0?"Còn nợ ròng hiện tại":"Dư ròng (tài sản vượt nợ)"}</div><div class="big" style="font-size:24px;white-space:nowrap">${fm(Math.abs(net))}</div></div>
+  <div style="height:10px;background:color-mix(in srgb,var(--on) 25%,transparent);border-radius:99px;overflow:hidden;margin-top:10px"><div style="width:${cov}%;height:100%;background:var(--on);border-radius:99px"></div></div>
+  <div class="sub" style="margin-top:4px">Tài sản (gửi + chứng khoán) bù được ${cov.toFixed(1)}% dư nợ vay</div>
+  <div class="hb" style="grid-template-columns:repeat(3,1fr)"><div><div class="sub">Tiền gửi (My)</div><div class="v">${nm(dep)}</div></div><div><div class="sub">Chứng khoán</div><div class="v">${nm(stk)}</div></div><div><div class="sub">Tiền vay</div><div class="v">${nm(ln)}</div></div></div></div>
+  <div class="note" style="margin:-4px 0 12px">Còn nợ = Tiền vay − (Tiền gửi + Chứng khoán). Dùng dư nợ gốc, tổng gốc tiền gửi và giá trị thị trường chứng khoán; chưa cộng lãi. Tiền gửi chỉ tính các sổ có chủ sở hữu là "My".</div>
+  ${sec("Tiền vay","L",ln,[["Số khoản vay",loans.length],["Lãi cộng dồn tạm tính",fm(lnI)],["Lãi phải trả mỗi ngày",fm(lnD)],["Lãi 30 ngày",fm(lnD*30)]])}
+  ${sec("Tiền gửi (chủ sở hữu My)","D",dep,[["Số sổ tiết kiệm của My",my.length],["Lãi đến hiện tại",fm(depI)],["Lãi nhận mỗi ngày",fm(depD)],["Lãi nhận mỗi tháng",fm(S(my,d=>d.principal*d.rate/100/12))]])}
+  ${sec("Chứng khoán","S",stk,[["Số mã",stocks.length],["Tổng vốn",fm(stkC)],["Lãi/Lỗ",`<span style="color:${lo(pl)}">${(pl>0?"+":"")+fm(pl)} (${(stkC?pl/stkC*100:0).toFixed(2)}%)</span>`]])}`;
+}
+function render(){$("tT").hidden=tab!=="T";$("add").hidden=tab==="T";$("bT").className=tab==="T"?"p":"";$("tL").hidden=tab!=="L";$("tD").hidden=tab!=="D";$("tS").hidden=tab!=="S";$("bL").className=tab==="L"?"p":"";$("bD").className=tab==="D"?"p":"";$("bS").className=tab==="S"?"p":"";tab==="T"?rT():tab==="L"?rL():tab==="D"?(rD(),sOpts()):rS()}
 
 document.addEventListener("click",e=>{
   const t=e.target.closest("[data-t]");if(t){tab=t.dataset.t;render();return}
