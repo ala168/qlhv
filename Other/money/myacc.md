@@ -134,7 +134,7 @@ dialog::backdrop{background:#0008}
 <div id="tT"></div>
 <div id="tL" hidden>
   <div class="card hero"><div class="sub">Tổng dư nợ gốc</div><div class="big" id="lP"></div>
-    <div class="grid" style="margin-top:12px;grid-template-columns:repeat(3,1fr);gap:8px"><div><div class="sub">Lãi mỗi ngày</div><div class="v" id="lD"></div></div><div><div class="sub">Lãi phải trả mỗi tháng (30 ngày)</div><div class="v" id="lM"></div></div><div><div class="sub">Thấu chi còn lại / tổng hạn mức</div><div class="v" id="lA"></div></div></div></div>
+    <div class="grid" style="margin-top:12px;grid-template-columns:repeat(2,1fr);gap:8px"><div><div class="sub">Lãi mỗi ngày</div><div class="v" id="lD"></div></div><div><div class="sub">Lãi phải trả mỗi tháng (30 ngày)</div><div class="v" id="lM"></div></div></div></div>
   <h2>Lịch thanh toán sắp tới</h2><div class="card" id="sched"></div>
   <h2>Các khoản vay</h2><div id="lList"></div>
   <details class="calc"><summary>Tính lãi theo ngày</summary>
@@ -229,7 +229,7 @@ function rL(){
   let tP=0,tD=0,tA=0,tLim=0;const pays=[];
   loans.forEach(l=>{const d=daily(l);tP+=l.principal;tD+=d;if(l.type==="od"){tA+=Math.max(0,l.limit-l.principal);tLim+=l.limit}
     if(l.nextInt)pays.push({date:l.nextInt,l,amt:l.accrued+d*Math.max(0,days(today,l.nextInt))})});
-  $("lP").textContent=fm(tP);$("lD").textContent=fm(tD);$("lA").textContent=ty(tA)+" / "+ty(tLim);$("lM").textContent=fm(tD*30);
+  $("lP").textContent=fm(tP);$("lD").textContent=fm(tD);$("lM").textContent=fm(tD*30);
   pays.sort((a,b)=>a.date.localeCompare(b.date));const g={};pays.forEach(p=>(g[p.date]=g[p.date]||[]).push(p));
   $("sched").innerHTML=Object.keys(g).map(dt=>`<div class="pay"><div class="hd"><b>${dmy(dt)} <span class="sub">${rem(dt)}</span></b><b>${fm(g[dt].reduce((s,p)=>s+p.amt,0))}</b></div>`+g[dt].map(p=>`<div class="sub" style="display:flex;justify-content:space-between"><span>Lãi · ${esc(p.l.name)}</span><span>${fm(p.amt)}</span></div>`).join("")+`</div>`).join("")||'<span class="sub">Chưa có lịch.</span>';
   $("lList").innerHTML=loans.map(l=>{
@@ -275,13 +275,14 @@ function rT(){
   const dep=S(my,d=>d.principal),depI=S(my,d=>d.accrued),depD=S(my,d=>d.principal*d.rate/100/365);
   const stk=S(stocks,s=>s.price*1000*s.qty),stkC=S(stocks,s=>s.costTotal);
   const ln=S(loans,l=>l.principal),lnI=S(loans,l=>l.accrued),lnD=S(loans,daily);
+  const od=loans.filter(l=>l.type==="od"),odR=S(od,l=>Math.max(0,l.limit-l.principal)),odL=S(od,l=>l.limit);
   const as=dep+stk,net=ln-as,cov=ln?Math.min(100,as/ln*100):100,pl=stk-stkC;
   const lo=n=>n<0?"var(--lo)":n>0?"var(--gn)":"inherit";
   const sec=(t,tabk,total,rows)=>`<div class="card"><div class="hd"><b>${t}</b><b>${fm(total)}</b></div><div style="margin-top:6px">${rows.map(r=>row(r[0],r[1])).join("")}</div><div class="acts"><button data-t="${tabk}">Xem chi tiết</button></div></div>`;
   $("tT").innerHTML=`<div class="card hero"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><div class="sub">${net>0?"Còn nợ ròng hiện tại":"Dư ròng (tài sản vượt nợ)"}</div><div class="big" style="font-size:24px;white-space:nowrap">${fm(Math.abs(net))}</div></div>
   <div style="height:10px;background:color-mix(in srgb,var(--on) 25%,transparent);border-radius:99px;overflow:hidden;margin-top:10px"><div style="width:${cov}%;height:100%;background:var(--on);border-radius:99px"></div></div>
   <div class="sub" style="margin-top:4px">Tài sản (gửi + chứng khoán) bù được ${cov.toFixed(1)}% dư nợ vay</div>
-  <div class="hb" style="grid-template-columns:repeat(3,1fr)"><div><div class="sub">Tiền gửi (My)</div><div class="v">${nm(dep)}</div></div><div><div class="sub">Chứng khoán</div><div class="v">${nm(stk)}</div></div><div><div class="sub">Tiền vay</div><div class="v">${nm(ln)}</div></div></div></div>
+  <div class="hb" style="grid-template-columns:repeat(4,1fr)"><div><div class="sub">Tiền gửi (My)</div><div class="v">${nm(dep)}</div></div><div><div class="sub">Chứng khoán</div><div class="v">${nm(stk)}</div></div><div><div class="sub">Tiền vay</div><div class="v">${nm(ln)}</div></div><div><div class="sub">Thấu chi còn lại</div><div class="v">${ty(odR)} / ${ty(odL)}</div></div></div></div>
   <div class="note" style="margin:-4px 0 12px">Còn nợ = Tiền vay − (Tiền gửi + Chứng khoán). Dùng dư nợ gốc, tổng gốc tiền gửi và giá trị thị trường chứng khoán; chưa cộng lãi. Tiền gửi chỉ tính các sổ có chủ sở hữu là "My".</div>
   ${sec("Tiền vay","L",ln,[["Số khoản vay",loans.length],["Lãi cộng dồn tạm tính",fm(lnI)],["Lãi phải trả mỗi ngày",fm(lnD)],["Lãi 30 ngày",fm(lnD*30)]])}
   ${sec("Tiền gửi (chủ sở hữu My)","D",dep,[["Số sổ tiết kiệm của My",my.length],["Lãi đến hiện tại",fm(depI)],["Lãi nhận mỗi ngày",fm(depD)],["Lãi nhận mỗi tháng",fm(S(my,d=>d.principal*d.rate/100/12))]])}
@@ -373,5 +374,5 @@ render();
 ## 12. Tab Tổng hợp (tab đầu tiên, mở mặc định)
 - Mọi số tiền ở tab này hiển thị dạng triệu/tỷ (hàm `ty`). Lấy số liệu từ 3 tab còn lại, tự cập nhật khi dữ liệu đổi (kể cả từ Firebase). Nút "+ Thêm" bị ẩn ở tab này.
 - Công thức: **Còn nợ = Tiền vay (dư nợ gốc) − (Tiền gửi của My (tổng gốc, chỉ các sổ có chủ sở hữu "My") + Chứng khoán (giá trị thị trường))**. Nếu âm thì hiện "Dư ròng (tài sản vượt nợ)". Chưa cộng lãi vào công thức.
-- Thẻ đầu: số còn nợ ròng (số lớn), thanh "Tài sản bù được X% dư nợ vay", hàng 3 cột Tiền gửi | Chứng khoán | Tiền vay.
+- Thẻ đầu: số còn nợ ròng (số lớn), thanh "Tài sản bù được X% dư nợ vay", hàng 4 cột Tiền gửi | Chứng khoán | Tiền vay | Thấu chi còn lại (dạng "447,2 triệu / 3,2 tỷ": hạn mức còn lại / tổng hạn mức, chỉ các khoản thấu chi).
 - Dưới là 3 thẻ Tiền vay / Tiền gửi / Chứng khoán với tổng và vài chỉ số (lãi cộng dồn, lãi mỗi ngày, lãi 30 ngày/tháng, lãi/lỗ) và nút "Xem chi tiết" chuyển sang tab tương ứng.
