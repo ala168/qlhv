@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>">`n<title>myacc – Tài khoản của tôi</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>">`n<title>Quản lý tài khoản</title>
 <meta name="claude:search" content="Bảng theo dõi tài khoản cá nhân gồm hai tab: khoản vay/thấu chi (lãi mỗi ngày, lịch trả lãi, máy tính lãi theo ngày) và sổ tiết kiệm/tiền gửi (tìm nhanh theo chủ sở hữu, lãi đến hiện tại, lãi cuối kỳ, ngày đáo hạn). Giống ứng dụng quản lý tài chính ngân hàng.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f5f4;--card:#fff;--tx:#14231f;--mu:#6a7a75;--ac:#1d4a40;--ac2:#e3efec;--bd:#dfe6e3;--wa:#b4531a;--on:#fff}
@@ -46,7 +46,7 @@ dialog::backdrop{background:#0008}
 </head>
 <body>
 <main>
-<div class="hd"><div><h1>myacc</h1><div class="sub" id="today"></div></div><div style="display:flex;gap:6px;align-items:center"><span class="sub" id="fbs"></span><button id="lo" hidden>Thoát</button><button class="p" id="add">+ Thêm</button></div></div>
+<div class="hd"><div><h1>Quản lý tài khoản</h1><div class="sub" id="today"></div></div><div style="display:flex;gap:6px;align-items:center"><span class="sub" id="fbs"></span><button id="lo" hidden>Thoát</button><button class="p" id="add">+ Thêm</button></div></div>
 <div class="tabs"><button id="bT" data-t="T">Tổng hợp</button><button id="bL" data-t="L">Tiền vay</button><button id="bD" data-t="D">Tiền gửi</button><button id="bS" data-t="S">Chứng khoán</button></div>
 
 <div id="tT"></div>
