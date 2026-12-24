@@ -297,7 +297,7 @@ public class HVMain extends JFrame {
         
         
         // 1. Tạo JLabel cho footer với căn lề phải
-        JLabel footerLabel = new JLabel("v1.104 Designed by tiepvk   ");
+        JLabel footerLabel = new JLabel("v1.105 Designed by tiepvk   ");
         footerLabel.setHorizontalAlignment(SwingConstants.RIGHT);
 
         // 2. Tạo một panel chính mới cho toàn bộ khu vực SOUTH
@@ -2286,7 +2286,15 @@ public class HVMain extends JFrame {
         return (outFile.getAbsolutePath());
     }
 
-    public String replaceMiddleCharWithX(String input) {
+    /**
+     * Tiền tố mã học viên theo lớp, ví dụ 10A2 và 10QT2 đều có tiền tố "SV10x2x".
+     * Các lớp có cùng tiền tố dùng chung một dãy số thứ tự để mã không bị trùng.
+     */
+    public static String buildMahvPrefix(String loptt) {
+        return "SV" + replaceMiddleCharWithX(loptt) + "x";
+    }
+
+    public static String replaceMiddleCharWithX(String input) {
         if (input == null || input.length() < 3) {
             return input; // nếu quá ngắn thì giữ nguyên
         }
@@ -2355,11 +2363,14 @@ public class HVMain extends JFrame {
                     int id = ids.get(i);
                     String loptt = loptts.get(i);
 
-                    // Mỗi lớp tự sinh chỉ số chạy tiếp theo
+                    // Số thứ tự chạy tiếp theo của các lớp có cùng tiền tố mã
                     int myIdx = getNextIndexForClass(loptt);
+                    if (myIdx < 0) {
+                        logMessage("Không sinh được mã mới cho ID=" + id + " (lớp " + loptt + ")");
+                        continue;
+                    }
 
-                    String malop = replaceMiddleCharWithX(loptt);
-                    String newMahv = "SV" + malop + "x" + myIdx;
+                    String newMahv = buildMahvPrefix(loptt) + myIdx;
 
                    
         			psUpdate.setString(1, newMahv);
@@ -2382,45 +2393,56 @@ public class HVMain extends JFrame {
         }
     }
 
+    /** Số thứ tự tiếp theo cho lớp, tính theo tiền tố mã (10A2 và 10QT2 dùng chung dãy số). */
     public static int getNextIndexForClass(String loptt) {
     	Connection conn = null;
-    	int maxIndex = 0;
         try {
             conn = DriverManager.getConnection(URL_DB);
-            PreparedStatement ps = conn.prepareStatement(
-                    "SELECT mahv FROM hv WHERE loptt=? AND mahv IS NOT NULL"
+            return getNextIndexForClass(conn, loptt);
+        } catch (Exception e) {
+        	e.printStackTrace();
+            return -1;
+        } finally {
+            try { if (conn != null) conn.close(); } catch (Exception e) {}
+        }
+    }
+
+    public static int getNextIndexForClass(Connection conn, String loptt) {
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        int maxIndex = 0;
+        try {
+            String prefix = buildMahvPrefix(loptt);
+
+            // substr() phân biệt hoa thường và không coi % _ là ký tự đại diện như LIKE
+            ps = conn.prepareStatement(
+                    "SELECT mahv FROM hv WHERE mahv IS NOT NULL AND substr(mahv, 1, ?) = ?"
                 );
-                ps.setString(1, loptt);
-                ResultSet rs = ps.executeQuery();
+            ps.setInt(1, prefix.length());
+            ps.setString(2, prefix);
+            rs = ps.executeQuery();
 
-                while (rs.next()) {
-                    String mahv = rs.getString("mahv");
+            while (rs.next()) {
+                String mahv = rs.getString("mahv");
+                if (mahv == null) continue;
 
-                    if (mahv == null) continue;
-
-                    // Tìm vị trí 'x' cuối cùng
-                    int lastX = mahv.lastIndexOf('x');
-                    if (lastX == -1) continue;
-
-                    // Tách phần số sau x
-                    String numberPart = mahv.substring(lastX + 1).trim();
-
-                    // Nếu là số thì parse
-                    try {
-                        int idx = Integer.parseInt(numberPart);
-                        if (idx > maxIndex) {
-                            maxIndex = idx;
-                        }
-                    } catch (Exception ignored) {}
-                }
-                rs.close();
+                // Phần sau tiền tố phải là số thì mới tính
+                String numberPart = mahv.substring(prefix.length()).trim();
+                try {
+                    int idx = Integer.parseInt(numberPart);
+                    if (idx > maxIndex) {
+                        maxIndex = idx;
+                    }
+                } catch (NumberFormatException ignored) {}
+            }
             return maxIndex + 1;
 
         } catch (Exception e) {
         	e.printStackTrace();
             return -1;
         } finally {
-            try { if (conn != null) conn.close(); } catch (Exception e) {}
+            try { if (rs != null) rs.close(); } catch (Exception e) {}
+            try { if (ps != null) ps.close(); } catch (Exception e) {}
         }
     }
 
@@ -2475,25 +2497,34 @@ public class HVMain extends JFrame {
 
                 if (exists) continue; // đã tồn tại → bỏ qua
 
-                // Tính malop từ loptt
-                String malop = replaceMiddleCharWithX(loptt); // ví dụ 10A7 → 10x7
+                // Sinh mã mới: tiền tố theo lớp (10A7 → SV10x7x) + số thứ tự dùng chung
+                // giữa các lớp cùng tiền tố (10A2 và 10QT2 đều là SV10x2x)
+                int i = getNextIndexForClass(conn, loptt);
 
-                // Sinh mã mới
-                int i=getNextIndexForClass(loptt);
-                
-                if (i<0){
+                if (i < 0) {
                 	for (int xxx = 1; xxx <= 10; xxx++) {
-                		i=getNextIndexForClass(loptt);
-                		if (i>0) break;
+                		i = getNextIndexForClass(conn, loptt);
+                		if (i > 0) break;
                 	}
                 }
-                String newMahv = "SV" + malop + "x" + getNextIndexForClass(loptt);
+                if (i < 0) {
+                	logMessage("Không sinh được mã cho HV: " + tenhv + " | Lớp " + loptt);
+                	continue;
+                }
+                String newMahv = buildMahvPrefix(loptt) + i;
 
-                // Insert vào bảng hv
-                psInsert.setString(1, tenhv);
-                psInsert.setString(2, loptt);
-                psInsert.setString(3, newMahv);
-                psInsert.executeUpdate();
+                // Insert vào bảng hv, lỗi của một học viên không làm dừng các học viên còn lại
+                try {
+                    psInsert.setString(1, tenhv);
+                    psInsert.setString(2, loptt);
+                    psInsert.setString(3, newMahv);
+                    psInsert.executeUpdate();
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
+                    logMessage("Lỗi thêm HV: " + tenhv + " | Lớp " + loptt + " | Mã: " + newMahv + " | " + ex.getMessage());
+                    sendLogException(ex);
+                    continue;
+                }
 
                 logMessage("Thêm HV mới: " + tenhv + " | Lớp " + loptt + " | Mã: " + newMahv);
             }
