@@ -297,7 +297,7 @@ public class HVMain extends JFrame {
         
         
         // 1. Tạo JLabel cho footer với căn lề phải
-        JLabel footerLabel = new JLabel("v1.105 Designed by tiepvk   ");
+        JLabel footerLabel = new JLabel("v1.106 Designed by tiepvk   ");
         footerLabel.setHorizontalAlignment(SwingConstants.RIGHT);
 
         // 2. Tạo một panel chính mới cho toàn bộ khu vực SOUTH
@@ -580,6 +580,229 @@ public class HVMain extends JFrame {
     }
 
     public boolean readSaoKe(File excelFilePath) {
+        Connection conn = null;
+        PreparedStatement psCheck = null;
+        PreparedStatement psInsert = null;
+        PreparedStatement psSelectRemark = null;
+        PreparedStatement psUpdateRemark = null;
+        Statement st = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DriverManager.getConnection(URL_DB);
+            st = conn.createStatement();
+
+            // Tạo bảng nếu chưa tồn tại
+            st.execute("CREATE TABLE IF NOT EXISTS SaoKeThang (" +
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                    "sotk TEXT," +
+                    "trandate TEXT," +
+                    "transactionNo TEXT," +
+                    "tranamt REAL," +
+                    "Remark TEXT," +
+                    "month INTEGER," +
+                    "mahv TEXT," +
+                    "tenhv TEXT" +
+                    ")");
+
+            addMissingColumnsToSaoKeThang();
+
+            st.execute("CREATE INDEX IF NOT EXISTS idx_saoke_transactionno ON SaoKeThang(transactionNo, sotk)");
+            //st.execute("Delete from SaoKeThang");
+
+            // kiểm tra trùng
+            psCheck = conn.prepareStatement(
+                    "SELECT COUNT(*) FROM SaoKeThang WHERE transactionNo = ? AND sotk = ?"
+            );
+
+            // Lấy Remark cũ
+            psSelectRemark = conn.prepareStatement(
+                    "SELECT Remark FROM SaoKeThang WHERE transactionNo = ? AND sotk = ?"
+            );
+
+            // Update Remark nếu khác
+            psUpdateRemark = conn.prepareStatement(
+                    "UPDATE SaoKeThang SET Remark=?,mahv=? WHERE transactionNo=? AND sotk=?"
+            );
+
+            // insert
+            psInsert = conn.prepareStatement(
+                    "INSERT INTO SaoKeThang (sotk, month, trandate, transactionNo, tranamt, Remark, mahv, tenhv, phitm) " +
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
+            );
+
+            // Đọc Excel
+            FileInputStream fis = new FileInputStream(excelFilePath);
+            Workbook workbook = new XSSFWorkbook(fis);
+            Sheet sheet = workbook.getSheetAt(0);
+
+            FormulaEvaluator evaluator = workbook.getCreationHelper().createFormulaEvaluator();
+
+            boolean isSaoKeCaNhan = true;
+
+            Row row4 = sheet.getRow(3);
+            Cell cellF1 = row4.getCell(7); //check account number of doanh nghiep
+            String tmpAccountNo = getCellValue(cellF1, evaluator).trim();
+
+            if (!tmpAccountNo.isEmpty() && tmpAccountNo.toUpperCase().contains("ACCOUNT NO"))
+                isSaoKeCaNhan = false;
+            else {
+                // MỚI: sao kê cá nhân, số tài khoản nằm ở ô H8
+                Row row8 = sheet.getRow(7);
+                tmpAccountNo = getCellValue(row8.getCell(7), evaluator).trim();
+            }
+
+            String soTk = StringUtils.extractAccountNumber(tmpAccountNo);
+
+            int monthValue = 0;
+            int startRow = 1;
+            int lastRow = sheet.getLastRowNum();
+            int insertedCount = 0;
+            int insertedNoMaCount = 0;
+            boolean isStartRow = false;
+
+            for (int i = startRow; i <= lastRow; i++) {
+                Row row = sheet.getRow(i);
+                if (row == null) continue;
+
+                // Cấu trúc sao kê cá nhân mới (MB):
+                // A(0) Ngày giao dịch   B(1) Ngày hạch toán   C(2) Số bút toán
+                // D(3) Phát sinh nợ     E(4) Phát sinh có     F(5) Số dư lũy kế
+                // G(6) Nội dung         H(7) Đơn vị chuyển    I(8) Tài khoản   J(9) Ngân hàng
+
+                // MỚI: file cá nhân không còn cột STT, nhận diện dòng tiêu đề "Transaction date" ở cột A
+                String firstCell = getCellValue(row.getCell(0), evaluator).trim();
+                if (firstCell.isEmpty()) continue;
+
+                String headerMark = isSaoKeCaNhan ? "TRANSACTION DATE" : "STT";
+                if (firstCell.toUpperCase().contains(headerMark)) {
+                    isStartRow = true;
+                    continue;
+                }
+                if (!isStartRow) continue;
+
+                int col = isSaoKeCaNhan ? 0 : 2;
+                String date = getCellValue(row.getCell(col), evaluator).trim();
+                // MỚI: "23/12/2026 10:14:43" -> "23/12/2026"
+                if (isSaoKeCaNhan && date.length() > 10) date = date.substring(0, 10);
+
+                col = 4; // Phát sinh có (cả 2 loại đều ở cột E)
+                String creditStr = getCellValue(row.getCell(col), evaluator).trim();
+
+                col = isSaoKeCaNhan ? 6 : 7;
+                String remark = getCellValue(row.getCell(col), evaluator).trim();
+
+                col = isSaoKeCaNhan ? 2 : 8;
+                String transactionNo = getCellValue(row.getCell(col), evaluator).trim();
+
+                col = 3; // Phát sinh nợ (cả 2 loại đều ở cột D)
+                String debitStr = getCellValue(row.getCell(col), evaluator).trim();
+
+                if (date.isEmpty() || transactionNo.isEmpty() || creditStr.isEmpty() || remark.isEmpty())
+                    continue;
+
+                String mahv = "";
+                String tenhv = "";
+                String thang = "0";
+
+                StringUtils.RemarkInfo info = StringUtils.parseRemark(remark);
+                if (info != null) {
+                    mahv = info.mahv;
+                    thang = String.valueOf(info.month);
+                    try { monthValue = Integer.valueOf(thang); } catch (Exception e1) {}
+                    tenhv = info.tenhv;
+                } else {
+                    monthValue = 0;
+                }
+
+                // ------------ KIỂM TRA TỒN TẠI ------------
+                psCheck.setString(1, transactionNo);
+                psCheck.setString(2, soTk);
+                rs = psCheck.executeQuery();
+                boolean exists = rs.next() && rs.getInt(1) > 0;
+                rs.close();
+
+                if (exists) {
+
+                    if (mahv.isEmpty()) {
+                        insertedNoMaCount++;
+                        logMessage("Đã nhập lần trước số tk " + soTk + " mã = " + transactionNo + ", ngày=" + date);
+                        continue;
+                    }
+
+                    // LẤY REMARK CŨ ĐỂ SO SÁNH
+                    psSelectRemark.setString(1, transactionNo);
+                    psSelectRemark.setString(2, soTk);
+                    rs = psSelectRemark.executeQuery();
+
+                    if (rs.next()) {
+                        String oldRemark = rs.getString("Remark");
+                        if (oldRemark == null) oldRemark = "";
+
+                        if (!oldRemark.equals(remark)) {
+                            // UPDATE remark mới
+                            psUpdateRemark.setString(1, remark);
+                            psUpdateRemark.setString(2, mahv);
+                            psUpdateRemark.setString(3, transactionNo);
+                            psUpdateRemark.setString(4, soTk);
+                            psUpdateRemark.executeUpdate();
+                            insertedCount++;
+
+                            logMessage("Cập nhật cho giao dịch " + transactionNo + " (" + soTk + ")");
+                        } else {
+                            logMessage("Đã nhập lần trước số tk " + soTk + " mã = " + transactionNo + ", ngày=" + date);
+                        }
+                    }
+                    rs.close();
+
+                    continue;
+                }
+
+                // ---------------- INSERT MỚI ----------------
+                double tranAmt = parseDoubleSafe(creditStr);
+                if (tranAmt == 0) continue;
+                double phitm = parseDoubleSafe(debitStr);
+
+                psInsert.setString(1, soTk);
+                psInsert.setInt(2, monthValue);
+                psInsert.setString(3, date);
+                psInsert.setString(4, transactionNo);
+                psInsert.setDouble(5, tranAmt);
+                psInsert.setString(6, remark);
+                psInsert.setString(7, mahv);
+                psInsert.setString(8, tenhv);
+                psInsert.setDouble(9, phitm);
+
+                psInsert.executeUpdate();
+                insertedCount++;
+                if (mahv.isEmpty()) insertedNoMaCount++;
+            }
+
+            workbook.close();
+            fis.close();
+
+            logMessage("Đã hoàn tất đọc sao kê. Đã THÊM/Cập nhập " + insertedCount +
+                    " dòng, trong đó " + insertedNoMaCount + " KHÔNG xác định mã HV.");
+
+            return true;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            logMessage("Lỗi importBankStatement: " + e.getMessage());
+            sendLogException(e);
+            return false;
+        } finally {
+            try { if (rs != null) rs.close(); } catch (Exception e) {}
+            try { if (psCheck != null) psCheck.close(); } catch (Exception e) {}
+            try { if (psInsert != null) psInsert.close(); } catch (Exception e) {}
+            try { if (psSelectRemark != null) psSelectRemark.close(); } catch (Exception e) {}
+            try { if (psUpdateRemark != null) psUpdateRemark.close(); } catch (Exception e) {}
+            try { if (st != null) st.close(); } catch (Exception e) {}
+            try { if (conn != null) conn.close(); } catch (Exception e) {}
+        }
+    }
+    
+    public boolean readSaoKe_old(File excelFilePath) {
         Connection conn = null;
         PreparedStatement psCheck = null;
         PreparedStatement psInsert = null;
